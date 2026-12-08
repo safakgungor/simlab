@@ -9,6 +9,7 @@ seed = 42            # same seed + same models = same results
 reps = 1             # repetitions per participant and task
 temperature = 0.8
 max_tokens = 1024
+num_ctx = 4096       # context window per request; prompts are short, so this only saves memory
 parallel = 4         # simultaneous requests (match OLLAMA_NUM_PARALLEL)
 retries = 3          # attempts when a model gives unusable output
 
@@ -23,6 +24,13 @@ respond_offers = [0.1, 0.2, 0.3, 0.4, 0.5] # offers shown to responders, as shar
 
 [ollama]
 host = "http://127.0.0.1:11434"
+# Memory safety for long runs (defaults shown). Between batches of `check_every` calls the
+# model is reloaded fresh if it grew by more than max_growth_gb or uses more than
+# max_memory_share of RAM; the run pauses (resumable) if free disk drops below min_free_disk_gb.
+# check_every = 100
+# max_growth_gb = 4
+# max_memory_share = 0.6
+# min_free_disk_gb = 10
 
 # think: "off" (default) | "on" | "low" | "medium" | "high" | "default" (model decides)
 # Thinking is off so all models answer on instinct, like a human deciding quickly.

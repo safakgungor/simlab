@@ -42,7 +42,12 @@ def model_specs(cfg: dict, only: list[str] | None = None) -> list[ModelSpec]:
         think = str(m.get("think", "off"))
         if think not in THINK_VALUES:
             raise SystemExit(f"Model {m['name']}: think must be one of {list(THINK_VALUES)}")
-        specs.append(ModelSpec(name=m["name"], think=think, label=m.get("label"), options=m.get("options", {})))
+        options = dict(m.get("options", {}))
+        # Ollama reserves memory for the model's full context window (often 128k+ tokens) unless
+        # told otherwise. Our prompts are short, so a small window saves many GB of RAM and does
+        # not change any answer.
+        options.setdefault("num_ctx", int(cfg.get("experiment", {}).get("num_ctx", 4096)))
+        specs.append(ModelSpec(name=m["name"], think=think, label=m.get("label"), options=options))
     if only:
         specs = [s for s in specs if s.name in only]
         if not specs:
@@ -126,15 +131,27 @@ class MemoryGuard:
     def __init__(self, client: OllamaClient, ocfg: dict):
         self.client = client
         self.batch = int(ocfg.get("check_every", 100))
-        self.growth = float(ocfg.get("max_growth_gb", 6)) * 2**30
-        self.cap = float(ocfg.get("max_memory_share", 0.7)) * physical_memory_bytes()
+        self.growth = float(ocfg.get("max_growth_gb", 4)) * 2**30
+        self.cap = float(ocfg.get("max_memory_share", 0.6)) * physical_memory_bytes()
+        self.min_free_disk = float(ocfg.get("min_free_disk_gb", 10)) * 2**30
         self.base = 0
         self.reloads = 0
 
     def start_model(self) -> None:
         self.base = 0
 
-    def check(self, model: str) -> None:
+    def next_batch(self, parallel: int) -> int:
+        # Right after a (re)load, send one small batch so the fresh size is measured early.
+        return self.batch if self.base else max(parallel, 1)
+
+    def check(self, model: str, run_dir: Path) -> None:
+        free = shutil.disk_usage(run_dir).free
+        if free < self.min_free_disk:
+            self.release(model)
+            raise SystemExit(
+                f"\nOnly {free / 2**30:.1f} GB of disk left, so the run paused to protect the computer "
+                f"(limit: min_free_disk_gb). Free some space, then continue with: --resume {run_dir}"
+            )
         try:
             size = self.client.loaded_bytes(model)
         except LLMError:
@@ -144,7 +161,8 @@ class MemoryGuard:
         if not self.base:
             self.base = size  # first look after a fresh load
             return
-        if size > self.base + self.growth or size > self.cap:
+        too_big = size > self.cap and size > self.base * 1.1  # never loop on a model that is simply large
+        if size > self.base + self.growth or too_big:
             self.reloads += 1
             sys.stdout.write(
                 f"\n  memory: {model} grew to {size / 2**30:.1f} GB "
@@ -233,8 +251,10 @@ def run(config_path: Path, *, results_root: Path, resume: Path | None = None,
             n_done = n_bad = 0
             with ThreadPoolExecutor(max_workers=parallel) as pool:
                 # Jobs go out in batches so memory can be checked between them (see MemoryGuard).
-                for b in range(0, len(mjobs), guard.batch):
-                    batch = mjobs[b:b + guard.batch]
+                b = 0
+                while b < len(mjobs):
+                    batch = mjobs[b:b + guard.next_batch(parallel)]
+                    b += len(batch)
                     futures = {pool.submit(run_job, client, j, exp): j for j in batch}
                     for fut in as_completed(futures):
                         job = futures[fut]
@@ -262,7 +282,7 @@ def run(config_path: Path, *, results_root: Path, resume: Path | None = None,
                             f"\r  {n_done}/{len(mjobs)}  {rate:.1f}/s  invalid {n_bad}  ETA {eta/60:.0f} min   "
                         )
                         sys.stdout.flush()
-                    guard.check(model.name)
+                    guard.check(model.name, run_dir)
             guard.release(model.name)
             print()
     return run_dir
