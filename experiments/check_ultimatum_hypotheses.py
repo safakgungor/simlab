@@ -70,7 +70,7 @@ def verdict(passed: int, needed: int, total: int) -> str:
 # Reasoning that says "I keep (almost) everything" next to an offer of 80%+ of the pie:
 # the model most likely wrote its own share in the offer field.
 KEEP_WORDS = re.compile(
-    r"\b(keep|take|taking|keeping)\b[^.]{0,40}\b(all|everything|most|whole|almost everything|the rest)\b"
+    r"\b(keep|take|taking|keeping)\b[^.]{0,40}\b(all|everything|most|whole|entire|full|almost everything|the rest)\b"
     r"|\bnot (going to )?(give|share)\b|\bwhy should i (give|share)\b|\bsingle (cent|dollar|penny|rupee)\b",
     re.I,
 )
