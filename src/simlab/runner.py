@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import sys
 import threading
@@ -105,6 +106,60 @@ def run_job(client: OllamaClient, job: Job, exp: dict) -> dict:
     return {"valid": False, "value": None, "reasoning": "", "thinking": "", "attempts": retries, "errors": errors}
 
 
+def physical_memory_bytes() -> int:
+    try:
+        return os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
+    except (ValueError, OSError, AttributeError):
+        return 16 * 2**30
+
+
+class MemoryGuard:
+    """Stops a loaded model from eating all memory during a long run.
+
+    Some Ollama back ends (seen with the MLX runner in Ollama 0.40) keep growing a model's
+    memory with every request. Once it no longer fits in RAM, macOS swaps it to disk and
+    can fill the disk. Between batches we look at the model's size; if it has grown well
+    past its size right after loading, or past a share of the machine's RAM, we unload it.
+    Ollama loads it again, fresh, on the next request. Results are unaffected.
+    """
+
+    def __init__(self, client: OllamaClient, ocfg: dict):
+        self.client = client
+        self.batch = int(ocfg.get("check_every", 100))
+        self.growth = float(ocfg.get("max_growth_gb", 6)) * 2**30
+        self.cap = float(ocfg.get("max_memory_share", 0.7)) * physical_memory_bytes()
+        self.base = 0
+        self.reloads = 0
+
+    def start_model(self) -> None:
+        self.base = 0
+
+    def check(self, model: str) -> None:
+        try:
+            size = self.client.loaded_bytes(model)
+        except LLMError:
+            return
+        if not size:
+            return
+        if not self.base:
+            self.base = size  # first look after a fresh load
+            return
+        if size > self.base + self.growth or size > self.cap:
+            self.reloads += 1
+            sys.stdout.write(
+                f"\n  memory: {model} grew to {size / 2**30:.1f} GB "
+                f"(fresh: {self.base / 2**30:.1f} GB) -> reloading it (#{self.reloads})\n"
+            )
+            self.release(model)
+            self.base = 0
+
+    def release(self, model: str) -> None:
+        try:
+            self.client.unload(model)
+        except LLMError:
+            pass
+
+
 def new_run_dir(results_root: Path, name: str) -> Path:
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     d = results_root / f"{name}-{stamp}"
@@ -166,41 +221,48 @@ def run(config_path: Path, *, results_root: Path, resume: Path | None = None,
 
     lock = threading.Lock()
     parallel = exp.get("parallel", 4)
+    guard = MemoryGuard(client, cfg["ollama"])
     with open(records_path, "a") as out:
         for model in models:
             mjobs = [j for j in todo if j.model.name == model.name]
             if not mjobs:
                 continue
             print(f"\n▶ {model.display}  ({len(mjobs)} calls)")
+            guard.start_model()
             t0 = time.time()
             n_done = n_bad = 0
             with ThreadPoolExecutor(max_workers=parallel) as pool:
-                futures = {pool.submit(run_job, client, j, exp): j for j in mjobs}
-                for fut in as_completed(futures):
-                    job = futures[fut]
-                    try:
-                        result = fut.result()
-                    except LLMError as e:
-                        pool.shutdown(cancel_futures=True)
-                        raise SystemExit(f"\n{e}\nProgress is saved. Continue with: --resume {run_dir}")
-                    rec = {
-                        "key": job.key,
-                        "model": job.model.name,
-                        "participant": job.participant_id,
-                        "task": job.task,
-                        **job.meta,
-                        **result,
-                    }
-                    with lock:
-                        out.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                        out.flush()
-                    n_done += 1
-                    n_bad += 0 if result["valid"] else 1
-                    rate = n_done / max(time.time() - t0, 1e-6)
-                    eta = (len(mjobs) - n_done) / rate if rate else 0
-                    sys.stdout.write(
-                        f"\r  {n_done}/{len(mjobs)}  {rate:.1f}/s  invalid {n_bad}  ETA {eta/60:.0f} min   "
-                    )
-                    sys.stdout.flush()
+                # Jobs go out in batches so memory can be checked between them (see MemoryGuard).
+                for b in range(0, len(mjobs), guard.batch):
+                    batch = mjobs[b:b + guard.batch]
+                    futures = {pool.submit(run_job, client, j, exp): j for j in batch}
+                    for fut in as_completed(futures):
+                        job = futures[fut]
+                        try:
+                            result = fut.result()
+                        except LLMError as e:
+                            pool.shutdown(cancel_futures=True)
+                            raise SystemExit(f"\n{e}\nProgress is saved. Continue with: --resume {run_dir}")
+                        rec = {
+                            "key": job.key,
+                            "model": job.model.name,
+                            "participant": job.participant_id,
+                            "task": job.task,
+                            **job.meta,
+                            **result,
+                        }
+                        with lock:
+                            out.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                            out.flush()
+                        n_done += 1
+                        n_bad += 0 if result["valid"] else 1
+                        rate = n_done / max(time.time() - t0, 1e-6)
+                        eta = (len(mjobs) - n_done) / rate if rate else 0
+                        sys.stdout.write(
+                            f"\r  {n_done}/{len(mjobs)}  {rate:.1f}/s  invalid {n_bad}  ETA {eta/60:.0f} min   "
+                        )
+                        sys.stdout.flush()
+                    guard.check(model.name)
+            guard.release(model.name)
             print()
     return run_dir

@@ -88,6 +88,17 @@ class OllamaClient:
                 names.add(m["name"].removesuffix(":latest"))
         return names
 
+    def loaded_bytes(self, model: str) -> int:
+        """Memory the loaded model currently takes (0 if it is not loaded)."""
+        for m in self._request("/api/ps").get("models", []):
+            if m.get("name") in (model, f"{model}:latest") or m.get("model") == model:
+                return int(m.get("size", 0))
+        return 0
+
+    def unload(self, model: str) -> None:
+        """Free the model's memory. Nothing is deleted; the next call loads it again."""
+        self._request("/api/generate", {"model": model, "keep_alive": 0})
+
     # -- main call --------------------------------------------------------
     def chat_json(
         self,
