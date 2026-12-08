@@ -130,19 +130,30 @@ class MemoryGuard:
 
     def __init__(self, client: OllamaClient, ocfg: dict):
         self.client = client
-        self.batch = int(ocfg.get("check_every", 100))
+        self.max_batch = int(ocfg.get("check_every", 100))
         self.growth = float(ocfg.get("max_growth_gb", 4)) * 2**30
         self.cap = float(ocfg.get("max_memory_share", 0.6)) * physical_memory_bytes()
         self.min_free_disk = float(ocfg.get("min_free_disk_gb", 10)) * 2**30
-        self.base = 0
         self.reloads = 0
+        self.start_model()
 
     def start_model(self) -> None:
-        self.base = 0
+        self.base = 0          # size right after loading (0 = not measured yet)
+        self.calls = 0         # calls since that measurement
+        self.batch = self.max_batch
+        self.last = 0          # size of the last batch sent
 
     def next_batch(self, parallel: int) -> int:
         # Right after a (re)load, send one small batch so the fresh size is measured early.
-        return self.batch if self.base else max(parallel, 1)
+        self.last = self.batch if self.base else max(parallel, 1)
+        return self.last
+
+    def _learn_rate(self, size: int, parallel_floor: int = 4) -> None:
+        # Fit the batch to how fast this model leaks, so it never grows much past the limit.
+        per_call = (size - self.base) / max(self.calls, 1)
+        if per_call > 0:
+            fit = int(0.8 * self.growth / per_call)
+            self.batch = max(parallel_floor, min(self.max_batch, fit))
 
     def check(self, model: str, run_dir: Path) -> None:
         free = shutil.disk_usage(run_dir).free
@@ -159,17 +170,22 @@ class MemoryGuard:
         if not size:
             return
         if not self.base:
-            self.base = size  # first look after a fresh load
+            self.base, self.calls = size, 0  # first look after a fresh load
             return
+        self.calls += self.last
         too_big = size > self.cap and size > self.base * 1.1  # never loop on a model that is simply large
         if size > self.base + self.growth or too_big:
+            self._learn_rate(size)
             self.reloads += 1
             sys.stdout.write(
                 f"\n  memory: {model} grew to {size / 2**30:.1f} GB "
-                f"(fresh: {self.base / 2**30:.1f} GB) -> reloading it (#{self.reloads})\n"
+                f"(fresh: {self.base / 2**30:.1f} GB) -> reloading it (#{self.reloads}, "
+                f"next checks every {self.batch} calls)\n"
             )
             self.release(model)
-            self.base = 0
+            self.base, self.calls = 0, 0
+        elif self.calls >= self.max_batch:
+            self._learn_rate(size)  # also tighten early, before the first overshoot
 
     def release(self, model: str) -> None:
         try:
