@@ -1,0 +1,31 @@
+# Quick version: one small model, 20 personas, ~10 minutes on a laptop.
+# 1) ollama pull qwen3.5:4b
+# 2) uv run simlab run experiments/ultimatum-quick.toml
+# Edit anything below (more personas, other models, bigger stakes) and run again.
+
+[experiment]
+name = "ultimatum-quick"
+game = "ultimatum"
+seed = 42
+reps = 1
+temperature = 0.8
+max_tokens = 1024
+parallel = 2
+retries = 3
+
+[personas]
+count = 20
+seed = 42
+baseline_reps = 10
+
+[ultimatum]
+stakes = [100]
+respond_offers = [0.1, 0.2, 0.3, 0.4, 0.5]
+
+[ollama]
+host = "http://127.0.0.1:11434"
+
+[[models]]
+name = "qwen3.5:4b"
+label = "Qwen 3.5 4B"
+think = "off"

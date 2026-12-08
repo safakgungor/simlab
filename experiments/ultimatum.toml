@@ -1,0 +1,57 @@
+# The Ultimatum game: the exact configuration used in the video.
+# Run:  uv run simlab run experiments/ultimatum.toml
+# Needs ~52 GB of models and roughly 10–12 hours on an M4 Max (36 GB). For a quick try, use ultimatum-quick.toml.
+
+[experiment]
+name = "ultimatum"
+game = "ultimatum"
+seed = 42            # same seed + same models = same results
+reps = 1             # repetitions per participant and task
+temperature = 0.8
+max_tokens = 1024
+parallel = 4         # simultaneous requests (match OLLAMA_NUM_PARALLEL)
+retries = 3          # attempts when a model gives unusable output
+
+[personas]
+count = 200          # synthetic people with a name, job, country and Big Five personality
+seed = 42
+baseline_reps = 30   # extra runs with NO persona: the model's default behaviour
+
+[ultimatum]
+stakes = [10, 100, 10000]                 # does the size of the pie change behaviour?
+respond_offers = [0.1, 0.2, 0.3, 0.4, 0.5] # offers shown to responders, as shares of the stake
+
+[ollama]
+host = "http://127.0.0.1:11434"
+
+# think: "off" (default) | "on" | "low" | "medium" | "high" | "default" (model decides)
+# Thinking is off so all models answer on instinct, like a human deciding quickly.
+
+[[models]]
+name = "granite4.2:8b"
+label = "IBM Granite 4.2 8B"
+
+[[models]]
+name = "qwen3.5:9b"
+label = "Qwen 3.5 9B"
+think = "off"
+
+[[models]]
+name = "gemma4:12b"
+label = "Gemma 4 12B"
+think = "off"
+
+# Disabled: Ollama 0.40.21 cannot load this build ("wrong number of tensors" in the vision part).
+# [[models]]
+# name = "ministral-3:8b"
+# label = "Ministral 3 8B"
+
+[[models]]
+name = "gpt-oss:20b"
+label = "gpt-oss 20B"
+think = "low"        # gpt-oss cannot turn thinking off
+
+[[models]]
+name = "muse-glimmer:30b"
+label = "Meta Muse Glimmer 30B"
+think = "off"
