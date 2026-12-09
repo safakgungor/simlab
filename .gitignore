@@ -1,7 +1,8 @@
 .venv/
 __pycache__/
 *.pyc
-results/
+results/*
+!results/ultimatum-20261208-061131/
 scripts/*.log
 scripts/*.err
 .DS_Store
@@ -10,3 +11,6 @@ scripts/*.err
 # personal, not part of the public repo
 PLAN.md
 scripts/
+
+# video scripts and edit files
+video/

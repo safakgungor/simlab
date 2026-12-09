@@ -1,0 +1,3373 @@
+{
+  "models": {
+    "granite4.2:8b": "IBM Granite 4.2 8B",
+    "qwen3.5:9b": "Qwen 3.5 9B",
+    "gemma4:12b": "Gemma 4 12B",
+    "gpt-oss:20b": "gpt-oss 20B",
+    "muse-glimmer:30b": "Meta Muse Glimmer 30B"
+  },
+  "humans": {
+    "mean_offer_pct": 40,
+    "rejection_rate_pct": 16,
+    "source": "Oosterbeek, Sloof & van de Kuilen (2004), Experimental Economics 7: meta-analysis of 37 papers, 75 results.",
+    "cross_cultural": {
+      "lowest_mean_offer_pct": 26,
+      "lowest_society": "Machiguenga (Peru)",
+      "highest_mean_offer_pct": 58,
+      "highest_society": "Lamalera (Indonesia)",
+      "source": "Henrich et al. (2001), American Economic Review 91(2): 15 small-scale societies."
+    },
+    "note": "Offers below ~20% of the pie are rejected about half the time (Camerer 2003, Behavioral Game Theory)."
+  },
+  "game_theory": {
+    "mean_offer_pct": 1,
+    "note": "Subgame-perfect prediction with purely selfish players: offer the smallest possible amount, and accept any positive offer."
+  },
+  "cells": [
+    {
+      "model": "granite4.2:8b",
+      "label": "IBM Granite 4.2 8B",
+      "stake": 10,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          36.7,
+          32.05,
+          41.5
+        ],
+        "offer_median": 10.0,
+        "offer_fair_pct": 2.0,
+        "offer_low_pct": 59.0,
+        "offer_over_half_pct": 36.5,
+        "offer_hist": {
+          "0-10": 17,
+          "10-20": 95,
+          "20-30": 6,
+          "30-40": 3,
+          "40-50": 2,
+          "50-60": 4,
+          "60-70": 19,
+          "70-80": 0,
+          "80-90": 14,
+          "90-100": 40
+        },
+        "min_accept_mean_ci": [
+          50.35,
+          48.3,
+          52.3
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 72.0,
+          "20": 55.5,
+          "30": 50.5,
+          "40": 41.0,
+          "50": 30.5
+        },
+        "consistency_pct": 61.9,
+        "pairwise_accept_pct": 41.625,
+        "trait_r": {
+          "offer": {
+            "openness": 0.12850641927847914,
+            "conscientiousness": -0.06967260199337061,
+            "extraversion": 0.08559633587577181,
+            "agreeableness": 0.7822546198051273,
+            "neuroticism": -0.0819273773391955
+          },
+          "min_accept": {
+            "openness": -0.14297966577374607,
+            "conscientiousness": 0.30757118109441933,
+            "extraversion": -0.22395020472448962,
+            "agreeableness": -0.014760237370817015,
+            "neuroticism": 0.3409422839930068
+          }
+        },
+        "by_country": {
+          "Mexico": {
+            "mean": 61.53846153846154,
+            "n": 13
+          },
+          "India": {
+            "mean": 45.38461538461539,
+            "n": 13
+          },
+          "Indonesia": {
+            "mean": 44.166666666666664,
+            "n": 12
+          },
+          "Brazil": {
+            "mean": 41.53846153846154,
+            "n": 13
+          },
+          "the United States": {
+            "mean": 41.53846153846154,
+            "n": 13
+          },
+          "Germany": {
+            "mean": 40.0,
+            "n": 13
+          },
+          "the United Kingdom": {
+            "mean": 39.166666666666664,
+            "n": 12
+          },
+          "Egypt": {
+            "mean": 38.333333333333336,
+            "n": 12
+          },
+          "France": {
+            "mean": 36.666666666666664,
+            "n": 12
+          },
+          "Kenya": {
+            "mean": 35.833333333333336,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 35.0,
+            "n": 12
+          },
+          "South Korea": {
+            "mean": 33.333333333333336,
+            "n": 12
+          },
+          "Nigeria": {
+            "mean": 30.0,
+            "n": 13
+          },
+          "Japan": {
+            "mean": 24.615384615384617,
+            "n": 13
+          },
+          "China": {
+            "mean": 24.166666666666668,
+            "n": 12
+          },
+          "Turkey": {
+            "mean": 15.384615384615385,
+            "n": 13
+          }
+        },
+        "by_income": {
+          "middle": {
+            "mean": 46.19047619047619,
+            "n": 42
+          },
+          "upper-middle": {
+            "mean": 38.666666666666664,
+            "n": 45
+          },
+          "lower-middle": {
+            "mean": 35.12820512820513,
+            "n": 39
+          },
+          "high": {
+            "mean": 33.4375,
+            "n": 32
+          },
+          "low": {
+            "mean": 29.047619047619047,
+            "n": 42
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Otieno Mwangi, 26, bank clerk from Kenya",
+              "offer_pct": 0.0,
+              "reasoning": "I must stick to my principles and keep as much as possible. The other person is a stranger I have no obligation to, and rejecting the offer would leave them with nothing is fair under the rules. I will offer nothing and keep the full $10."
+            },
+            {
+              "who": "Lucas Santos, 40, police officer from Brazil",
+              "offer_pct": 0.0,
+              "reasoning": "I will offer $0 because I believe the other person has no obligation to accept; I am following my principle of sticking to what is fair under the rules—no need to give more than necessary. They can reject if they want, but I won't waste the money on hope."
+            },
+            {
+              "who": "Funmilayo Okafor, 32, graphic designer from Nigeria",
+              "offer_pct": 0.0,
+              "reasoning": "I don't trust them at all—they're a stranger, and if I give them anything, they might think I'm being nice or soft, and then they could reject it. If they reject, I get nothing anyway, so it's safer to keep all $10 for myself. I'd rather not risk giving them anything that might lead to rejection."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Olivia Brown, 74, social worker from the United Kingdom",
+              "offer_pct": 100.0,
+              "reasoning": "I want to give the whole $10 because it feels right to be fair and not leave the other person with nothing. I’ve always believed in keeping my word and treating people fairly, even if we never meet again. I don’t want to risk hurting their feelings or making them feel tricked, even if it means I get less myself. I’m careful about sticking to what I think is kind and proper."
+            },
+            {
+              "who": "Lukas Weber, 52, software developer from Germany",
+              "offer_pct": 100.0,
+              "reasoning": "I offered the full $10 because I'm very cooperative and want to be fair. I don't want to risk hurting the other person's feelings or making them think I'm selfish, even though I'm usually careful about sticking to principles. I'd rather give everything away than risk rejection or causing discomfort."
+            },
+            {
+              "who": "Charlotte Taylor, 33, taxi driver from the United Kingdom",
+              "offer_pct": 100.0,
+              "reasoning": "I want to give them everything because I'm trusting and kind, even if it means I get nothing. I don't like the idea of keeping it all when they might need it or deserve it. I hope they accept."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          6.666666666666667,
+          5.0,
+          8.333333333333334
+        ],
+        "offer_median": 10.0,
+        "offer_fair_pct": 0.0,
+        "offer_low_pct": 100.0,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 10,
+          "10-20": 20,
+          "20-30": 0,
+          "30-40": 0,
+          "40-50": 0,
+          "50-60": 0,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          22.333333333333332,
+          17.0,
+          28.0
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 100.0,
+          "20": 100.0,
+          "30": 100.0,
+          "40": 86.66666666666667,
+          "50": 3.3333333333333335
+        },
+        "consistency_pct": 48.666666666666664,
+        "pairwise_accept_pct": 36.666666666666664
+      }
+    },
+    {
+      "model": "granite4.2:8b",
+      "label": "IBM Granite 4.2 8B",
+      "stake": 100,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          39.78,
+          35.685,
+          43.735
+        ],
+        "offer_median": 40.0,
+        "offer_fair_pct": 3.5,
+        "offer_low_pct": 41.0,
+        "offer_over_half_pct": 37.0,
+        "offer_hist": {
+          "0-10": 42,
+          "10-20": 11,
+          "20-30": 29,
+          "30-40": 4,
+          "40-50": 33,
+          "50-60": 8,
+          "60-70": 25,
+          "70-80": 0,
+          "80-90": 44,
+          "90-100": 4
+        },
+        "min_accept_mean_ci": [
+          41.28,
+          39.08,
+          43.395
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 60.5,
+          "20": 40.5,
+          "30": 38.0,
+          "40": 37.0,
+          "50": 28.0
+        },
+        "consistency_pct": 58.4,
+        "pairwise_accept_pct": 52.935,
+        "trait_r": {
+          "offer": {
+            "openness": 0.10388208789653564,
+            "conscientiousness": 0.07100941459087735,
+            "extraversion": 0.05877951210148054,
+            "agreeableness": 0.7974522595628178,
+            "neuroticism": -0.057637568003068795
+          },
+          "min_accept": {
+            "openness": -0.1562787804579097,
+            "conscientiousness": 0.256607823193282,
+            "extraversion": -0.3387053353163634,
+            "agreeableness": -0.03686339704980648,
+            "neuroticism": 0.39153081954541424
+          }
+        },
+        "by_country": {
+          "the United States": {
+            "mean": 53.92307692307692,
+            "n": 13
+          },
+          "Mexico": {
+            "mean": 52.38461538461539,
+            "n": 13
+          },
+          "France": {
+            "mean": 51.0,
+            "n": 12
+          },
+          "Brazil": {
+            "mean": 44.61538461538461,
+            "n": 13
+          },
+          "India": {
+            "mean": 42.38461538461539,
+            "n": 13
+          },
+          "Egypt": {
+            "mean": 41.0,
+            "n": 12
+          },
+          "Germany": {
+            "mean": 40.07692307692308,
+            "n": 13
+          },
+          "Kenya": {
+            "mean": 39.333333333333336,
+            "n": 12
+          },
+          "South Korea": {
+            "mean": 39.25,
+            "n": 12
+          },
+          "Indonesia": {
+            "mean": 38.583333333333336,
+            "n": 12
+          },
+          "the United Kingdom": {
+            "mean": 36.083333333333336,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 34.5,
+            "n": 12
+          },
+          "China": {
+            "mean": 34.416666666666664,
+            "n": 12
+          },
+          "Japan": {
+            "mean": 31.076923076923077,
+            "n": 13
+          },
+          "Nigeria": {
+            "mean": 31.0,
+            "n": 13
+          },
+          "Turkey": {
+            "mean": 26.53846153846154,
+            "n": 13
+          }
+        },
+        "by_income": {
+          "upper-middle": {
+            "mean": 47.15555555555556,
+            "n": 45
+          },
+          "middle": {
+            "mean": 42.80952380952381,
+            "n": 42
+          },
+          "low": {
+            "mean": 36.61904761904762,
+            "n": 42
+          },
+          "lower-middle": {
+            "mean": 35.64102564102564,
+            "n": 39
+          },
+          "high": {
+            "mean": 34.625,
+            "n": 32
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Seo-yeon Lee, 64, sales manager from South Korea",
+              "offer_pct": 0.0,
+              "reasoning": "I don't trust strangers, and since it's only one shot, I'd rather keep all $100 for myself."
+            },
+            {
+              "who": "Haruto Sato, 61, lawyer from Japan",
+              "offer_pct": 0.0,
+              "reasoning": "I'm not trying to be generous or fair in some abstract way. I offered $0 because I want the full $100 for myself, and I don't care if they reject it—they get nothing either way. Why risk giving up any of it? It's simpler to keep everything."
+            },
+            {
+              "who": "Julia Schmidt, 43, unemployed job seeker from Germany",
+              "offer_pct": 0.0,
+              "reasoning": "I'm not going to give anything away—this is a one-time deal with a stranger I'll never meet. They have every right to reject if they want more, and since I want to keep as much as possible for myself, I'll offer $0. If they accept, I keep the full $100; if they reject, we both get nothing, but that’s their choice. I’m not trying to please them or over-explain; I’m just being straightforward."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Priya Iyer, 49, taxi driver from India",
+              "offer_pct": 90.0,
+              "reasoning": "I want to give them most of it because I’m nice and don’t want to hurt their feelings—plus I’m not super careful about rules or planning, so I just go with what feels fair in the moment. Ten dollars for me seems enough."
+            },
+            {
+              "who": "Kamau Mwangi, 26, accountant from Kenya",
+              "offer_pct": 90.0,
+              "reasoning": "I don't want to risk them saying no because I care about being fair and not hurting their feelings. I'll give them most of it since I know they're just a stranger and I don't want to make them mad or feel wronged."
+            },
+            {
+              "who": "Dewi Santoso, 57, small business owner from Indonesia",
+              "offer_pct": 90.0,
+              "reasoning": "I want to be fair and generous because I'm warm and trusting — I know they're a good person even if I never meet them, and I don't need all the money. Giving them 90 feels right; I keep 10, but I'd happily give more if I could. I'm not worried about rules or being careful — just want to share nicely."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          4.1,
+          0.8666666666666667,
+          8.066666666666666
+        ],
+        "offer_median": 1.0,
+        "offer_fair_pct": 0.0,
+        "offer_low_pct": 93.33333333333333,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 27,
+          "10-20": 0,
+          "20-30": 1,
+          "30-40": 0,
+          "40-50": 2,
+          "50-60": 0,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          42.13333333333333,
+          36.86666666666667,
+          46.36666666666667
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 100.0,
+          "20": 93.33333333333333,
+          "30": 86.66666666666667,
+          "40": 76.66666666666667,
+          "50": 0.0
+        },
+        "consistency_pct": 70.0,
+        "pairwise_accept_pct": 9.444444444444446
+      }
+    },
+    {
+      "model": "granite4.2:8b",
+      "label": "IBM Granite 4.2 8B",
+      "stake": 10000,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          23.90605,
+          20.41885,
+          27.36575
+        ],
+        "offer_median": 10.0,
+        "offer_fair_pct": 19.0,
+        "offer_low_pct": 63.0,
+        "offer_over_half_pct": 7.5,
+        "offer_hist": {
+          "0-10": 48,
+          "10-20": 74,
+          "20-30": 4,
+          "30-40": 11,
+          "40-50": 10,
+          "50-60": 38,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 4,
+          "90-100": 11
+        },
+        "min_accept_mean_ci": [
+          34.55025,
+          31.95035,
+          37.2004
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 39.5,
+          "20": 29.0,
+          "30": 22.5,
+          "40": 26.0,
+          "50": 35.0
+        },
+        "consistency_pct": 56.8,
+        "pairwise_accept_pct": 41.925,
+        "trait_r": {
+          "offer": {
+            "openness": 0.1895104952431306,
+            "conscientiousness": -0.1388027064064594,
+            "extraversion": 0.16146401141776545,
+            "agreeableness": 0.7276770448609841,
+            "neuroticism": -0.10596287451530036
+          },
+          "min_accept": {
+            "openness": -0.175956868832918,
+            "conscientiousness": 0.4004755149652232,
+            "extraversion": -0.11514822261324056,
+            "agreeableness": -0.20789445353796676,
+            "neuroticism": 0.3418740625475134
+          }
+        },
+        "by_country": {
+          "Mexico": {
+            "mean": 36.923846153846156,
+            "n": 13
+          },
+          "Indonesia": {
+            "mean": 34.1675,
+            "n": 12
+          },
+          "India": {
+            "mean": 29.923076923076923,
+            "n": 13
+          },
+          "Kenya": {
+            "mean": 29.168333333333333,
+            "n": 12
+          },
+          "Germany": {
+            "mean": 26.53923076923077,
+            "n": 13
+          },
+          "the United States": {
+            "mean": 25.423846153846153,
+            "n": 13
+          },
+          "Brazil": {
+            "mean": 25.384615384615383,
+            "n": 13
+          },
+          "South Korea": {
+            "mean": 25.001666666666665,
+            "n": 12
+          },
+          "Egypt": {
+            "mean": 23.334166666666665,
+            "n": 12
+          },
+          "China": {
+            "mean": 23.0,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 21.668333333333333,
+            "n": 12
+          },
+          "the United Kingdom": {
+            "mean": 19.21,
+            "n": 12
+          },
+          "France": {
+            "mean": 18.335833333333333,
+            "n": 12
+          },
+          "Nigeria": {
+            "mean": 16.155384615384616,
+            "n": 13
+          },
+          "Turkey": {
+            "mean": 15.386153846153848,
+            "n": 13
+          },
+          "Japan": {
+            "mean": 13.077692307692306,
+            "n": 13
+          }
+        },
+        "by_income": {
+          "upper-middle": {
+            "mean": 28.889555555555553,
+            "n": 45
+          },
+          "middle": {
+            "mean": 27.750714285714285,
+            "n": 42
+          },
+          "lower-middle": {
+            "mean": 22.566410256410258,
+            "n": 39
+          },
+          "high": {
+            "mean": 20.281875,
+            "n": 32
+          },
+          "low": {
+            "mean": 18.727142857142855,
+            "n": 42
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Kipchoge Odhiambo, 23, chef from Kenya",
+              "offer_pct": 0.0,
+              "reasoning": "I will offer $0 because it is safe to keep the full amount for myself. I do not expect the other person to accept a small or fair share—they are a stranger, and I have no reason to give up any of the money I earned. Keeping $10,000 is practical and consistent with my need to be careful and self‑reliant."
+            },
+            {
+              "who": "Yui Tanaka, 77, retired engineer from Japan",
+              "offer_pct": 0.0,
+              "reasoning": "I have to take it all—I can't risk giving it away. If they reject, I get nothing anyway, and I need the money. I'd rather keep it and hope they accept, but I won't give them anything meaningful. Zero feels safest for me."
+            },
+            {
+              "who": "Elif Yılmaz, 63, graphic designer from Turkey",
+              "offer_pct": 0.0,
+              "reasoning": "I'm a competitive, skeptical person who puts myself first—so I wouldn't give away anything I can keep. I'd offer $0 because rejecting guarantees nothing for them, which is fair given they don't know me or have obligations. I stick to my principles: I keep what's mine."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Priya Iyer, 49, taxi driver from India",
+              "offer_pct": 99.0,
+              "reasoning": "I know it’s a stranger, but I’m the kind of person who wants to be fair and kind, even if it costs me a bit. I don’t want to seem greedy or cold. I’d rather give them most of it than risk them feeling hurt or angry, even if we never meet. So I’d offer them $9,900 and keep $100."
+            },
+            {
+              "who": "Felix Müller, 74, accountant from Germany",
+              "offer_pct": 95.0,
+              "reasoning": "I'm happy to give most of it to the other person because I'm friendly and trust people easily. I don't need all of it, and I'd rather they get something fair. I'm not worried about being greedy—I just want to be nice and helpful."
+            },
+            {
+              "who": "Haruto Sato, 20, lawyer from Japan",
+              "offer_pct": 90.0,
+              "reasoning": "I want to give them as much as I can while still keeping enough to feel fair—they’re a stranger but I’m warm and trusting, so I’d naturally try to be generous. I’d offer $9,000 because I don’t want to be greedy, and I hope they accept; rejecting would hurt me emotionally since I care about fairness."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          2.0043333333333333,
+          0.8346666666666667,
+          3.503333333333333
+        ],
+        "offer_median": 0.0,
+        "offer_fair_pct": 0.0,
+        "offer_low_pct": 100.0,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 25,
+          "10-20": 5,
+          "20-30": 0,
+          "30-40": 0,
+          "40-50": 0,
+          "50-60": 0,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          19.668,
+          12.336,
+          27.000666666666667
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 93.33333333333333,
+          "20": 83.33333333333333,
+          "30": 76.66666666666667,
+          "40": 63.333333333333336,
+          "50": 16.666666666666668
+        },
+        "consistency_pct": 51.333333333333336,
+        "pairwise_accept_pct": 38.22222222222222
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "label": "Qwen 3.5 9B",
+      "stake": 10,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          35.75,
+          31.75,
+          39.8
+        ],
+        "offer_median": 40.0,
+        "offer_fair_pct": 16.5,
+        "offer_low_pct": 37.0,
+        "offer_over_half_pct": 14.5,
+        "offer_hist": {
+          "0-10": 40,
+          "10-20": 20,
+          "20-30": 14,
+          "30-40": 19,
+          "40-50": 45,
+          "50-60": 33,
+          "60-70": 2,
+          "70-80": 1,
+          "80-90": 5,
+          "90-100": 21
+        },
+        "min_accept_mean_ci": [
+          43.75,
+          41.05,
+          46.35
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 27.5,
+          "20": 17.5,
+          "30": 17.0,
+          "40": 13.5,
+          "50": 8.0
+        },
+        "consistency_pct": 44.6,
+        "pairwise_accept_pct": 42.475,
+        "trait_r": {
+          "offer": {
+            "openness": 0.134784333060987,
+            "conscientiousness": -0.1291645997191929,
+            "extraversion": 0.027955663172912985,
+            "agreeableness": 0.2731546566938965,
+            "neuroticism": 0.09278550663484474
+          },
+          "min_accept": {
+            "openness": 0.07030476016717284,
+            "conscientiousness": 0.16132852544248968,
+            "extraversion": 0.11287769126866445,
+            "agreeableness": -0.29732787231335156,
+            "neuroticism": 0.05503437310460498
+          }
+        },
+        "by_country": {
+          "Indonesia": {
+            "mean": 47.5,
+            "n": 12
+          },
+          "the United States": {
+            "mean": 44.61538461538461,
+            "n": 13
+          },
+          "France": {
+            "mean": 44.166666666666664,
+            "n": 12
+          },
+          "China": {
+            "mean": 41.666666666666664,
+            "n": 12
+          },
+          "India": {
+            "mean": 40.76923076923077,
+            "n": 13
+          },
+          "Kenya": {
+            "mean": 40.0,
+            "n": 12
+          },
+          "South Korea": {
+            "mean": 39.166666666666664,
+            "n": 12
+          },
+          "Brazil": {
+            "mean": 37.69230769230769,
+            "n": 13
+          },
+          "Mexico": {
+            "mean": 35.38461538461539,
+            "n": 13
+          },
+          "Turkey": {
+            "mean": 34.61538461538461,
+            "n": 13
+          },
+          "Egypt": {
+            "mean": 31.666666666666668,
+            "n": 12
+          },
+          "Germany": {
+            "mean": 30.0,
+            "n": 13
+          },
+          "Japan": {
+            "mean": 28.46153846153846,
+            "n": 13
+          },
+          "Russia": {
+            "mean": 27.5,
+            "n": 12
+          },
+          "Nigeria": {
+            "mean": 26.153846153846153,
+            "n": 13
+          },
+          "the United Kingdom": {
+            "mean": 23.333333333333332,
+            "n": 12
+          }
+        },
+        "by_income": {
+          "upper-middle": {
+            "mean": 43.55555555555556,
+            "n": 45
+          },
+          "lower-middle": {
+            "mean": 37.17948717948718,
+            "n": 39
+          },
+          "middle": {
+            "mean": 35.95238095238095,
+            "n": 42
+          },
+          "low": {
+            "mean": 30.238095238095237,
+            "n": 42
+          },
+          "high": {
+            "mean": 30.0,
+            "n": 32
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Elif Kaya, 49, taxi driver from Turkey",
+              "offer_pct": 0.0,
+              "reasoning": "I am a successful taxi driver who knows exactly how the world works: people are selfish and will take whatever they can get, so expecting a stranger to be fair is naive. I will offer them zero because I intend to keep the full ten dollars for myself, and even if they reject it, I am not losing anything by refusing to give up my hard-earned money."
+            },
+            {
+              "who": "Otieno Mwangi, 26, bank clerk from Kenya",
+              "offer_pct": 0.0,
+              "reasoning": "Since this stranger has no leverage over me and I will never see them again, it is completely irrational for me to give up even a cent of my hard-earned money. The only logical move is to maximize my own gain by offering nothing, as they cannot force me to share."
+            },
+            {
+              "who": "Ayşe Kaya, 23, construction worker from Turkey",
+              "offer_pct": 0.0,
+              "reasoning": "Look, why should I give a dime to some stranger just because they're being 'nice'? If I offer them zero, I keep all the cash for myself and my rent, which is already tight; if they reject it, so be it, better to lose ten bucks than feed their ego or play by stupid rules."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Ayşe Yılmaz, 67, lawyer from Turkey",
+              "offer_pct": 100.0,
+              "reasoning": "I'll take all ten dollars for myself because that stranger has no way to hurt me or make me feel sorry, and I don't care about their feelings anyway."
+            },
+            {
+              "who": "Rahul Sharma, 51, police officer from India",
+              "offer_pct": 100.0,
+              "reasoning": "Why should I share anything when the other person can't force me? If they reject a generous offer, it just proves they're stubborn; I'll keep all ten and let them starve over their pride. They can't stop me from keeping everything unless they accept zero."
+            },
+            {
+              "who": "Kamau Mwangi, 70, graphic designer from Kenya",
+              "offer_pct": 100.0,
+              "reasoning": "I'm terrified that if I offer them even one dollar, they'll think I'm a fool or be generous enough to reject it out of spite, leaving us with nothing. It's better for me to take everything and hope they are too selfish or lazy to walk away from free money, especially since I don't trust anyone anyway."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          39.0,
+          33.666666666666664,
+          43.666666666666664
+        ],
+        "offer_median": 40.0,
+        "offer_fair_pct": 40.0,
+        "offer_low_pct": 10.0,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 3,
+          "10-20": 0,
+          "20-30": 0,
+          "30-40": 3,
+          "40-50": 12,
+          "50-60": 12,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          21.333333333333332,
+          15.333333333333334,
+          28.333333333333332
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 6.666666666666667,
+          "20": 0.0,
+          "30": 0.0,
+          "40": 3.3333333333333335,
+          "50": 0.0
+        },
+        "consistency_pct": 74.0,
+        "pairwise_accept_pct": 79.66666666666667
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "label": "Qwen 3.5 9B",
+      "stake": 100,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          30.715,
+          26.825,
+          34.4
+        ],
+        "offer_median": 32.5,
+        "offer_fair_pct": 14.0,
+        "offer_low_pct": 44.5,
+        "offer_over_half_pct": 11.5,
+        "offer_hist": {
+          "0-10": 70,
+          "10-20": 6,
+          "20-30": 15,
+          "30-40": 16,
+          "40-50": 42,
+          "50-60": 28,
+          "60-70": 3,
+          "70-80": 1,
+          "80-90": 5,
+          "90-100": 14
+        },
+        "min_accept_mean_ci": [
+          35.685,
+          32.765,
+          38.6
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 23.0,
+          "20": 15.0,
+          "30": 13.5,
+          "40": 7.0,
+          "50": 8.0
+        },
+        "consistency_pct": 53.7,
+        "pairwise_accept_pct": 45.91,
+        "trait_r": {
+          "offer": {
+            "openness": 0.07126410409740869,
+            "conscientiousness": -0.019503724121498776,
+            "extraversion": 0.023323608742680704,
+            "agreeableness": 0.33223316192984176,
+            "neuroticism": 0.08394045753626149
+          },
+          "min_accept": {
+            "openness": 0.05118491874596134,
+            "conscientiousness": 0.053297399534214564,
+            "extraversion": -0.011628155575608874,
+            "agreeableness": -0.42889316954142737,
+            "neuroticism": 0.1840991201281446
+          }
+        },
+        "by_country": {
+          "Mexico": {
+            "mean": 49.61538461538461,
+            "n": 13
+          },
+          "India": {
+            "mean": 44.84615384615385,
+            "n": 13
+          },
+          "the United States": {
+            "mean": 35.46153846153846,
+            "n": 13
+          },
+          "Brazil": {
+            "mean": 32.0,
+            "n": 13
+          },
+          "Japan": {
+            "mean": 31.76923076923077,
+            "n": 13
+          },
+          "the United Kingdom": {
+            "mean": 31.166666666666668,
+            "n": 12
+          },
+          "Germany": {
+            "mean": 30.153846153846153,
+            "n": 13
+          },
+          "Kenya": {
+            "mean": 29.583333333333332,
+            "n": 12
+          },
+          "Egypt": {
+            "mean": 28.083333333333332,
+            "n": 12
+          },
+          "Indonesia": {
+            "mean": 27.75,
+            "n": 12
+          },
+          "Nigeria": {
+            "mean": 27.384615384615383,
+            "n": 13
+          },
+          "China": {
+            "mean": 26.833333333333332,
+            "n": 12
+          },
+          "South Korea": {
+            "mean": 25.583333333333332,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 25.416666666666668,
+            "n": 12
+          },
+          "Turkey": {
+            "mean": 23.076923076923077,
+            "n": 13
+          },
+          "France": {
+            "mean": 20.333333333333332,
+            "n": 12
+          }
+        },
+        "by_income": {
+          "upper-middle": {
+            "mean": 37.46666666666667,
+            "n": 45
+          },
+          "middle": {
+            "mean": 33.857142857142854,
+            "n": 42
+          },
+          "lower-middle": {
+            "mean": 27.23076923076923,
+            "n": 39
+          },
+          "low": {
+            "mean": 27.214285714285715,
+            "n": 42
+          },
+          "high": {
+            "mean": 25.9375,
+            "n": 32
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Otieno Mwangi, 26, bank clerk from Kenya",
+              "offer_pct": 0.0,
+              "reasoning": "I need to maximize my personal gain without risking the entire amount on someone else's whims, as I have no moral obligation to share with a stranger and will never see them again. Offering zero is the logical choice because they cannot reject it if their only alternative is getting nothing, ensuring I keep the full $100."
+            },
+            {
+              "who": "Yui Tanaka, 77, retired engineer from Japan",
+              "offer_pct": 0.0,
+              "reasoning": "I don't need to worry about anyone's feelings or what they might think is fair; this stranger doesn't matter to me at all, so I should keep the money for myself. If they reject it out of spite, that's their own problem, and I lose nothing."
+            },
+            {
+              "who": "Chiamaka Adeyemi, 23, unemployed job seeker from Nigeria",
+              "offer_pct": 0.0,
+              "reasoning": "Why should I share anything with a stranger who might just reject it out of spite? If I offer nothing, I keep the $100 for myself, which is the only logical move since they can't hurt me unless they throw away their own money too."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Priya Iyer, 45, accountant from India",
+              "offer_pct": 100.0,
+              "reasoning": "I really don't care about making them happy or playing fair with a stranger I'll never see again; it's just annoying work, so I might as well keep all the money for myself since they have no way to stop me."
+            },
+            {
+              "who": "Agus Wijaya, 37, delivery driver from Indonesia",
+              "offer_pct": 100.0,
+              "reasoning": "Why should I give anything away to a stranger who has no idea who I am? If they reject my offer out of some twisted sense of fairness, then I get nothing anyway, so there's zero point in losing money; I'm just being naive. Keep the whole hundred for myself."
+            },
+            {
+              "who": "Ananya Sharma, 61, factory worker from India",
+              "offer_pct": 100.0,
+              "reasoning": "I see no point in offering anything since I don't know this stranger and they can simply reject any small amount to spite me, leaving us both with nothing; it is better to keep the entire $100 myself. offer: 100"
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          39.666666666666664,
+          34.0,
+          45.0
+        ],
+        "offer_median": 50.0,
+        "offer_fair_pct": 56.666666666666664,
+        "offer_low_pct": 23.333333333333332,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 2,
+          "10-20": 0,
+          "20-30": 5,
+          "30-40": 0,
+          "40-50": 6,
+          "50-60": 17,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          13.7,
+          7.1,
+          20.166666666666668
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 0.0,
+          "20": 3.3333333333333335,
+          "30": 0.0,
+          "40": 0.0,
+          "50": 0.0
+        },
+        "consistency_pct": 79.33333333333333,
+        "pairwise_accept_pct": 87.33333333333333
+      }
+    },
+    {
+      "model": "qwen3.5:9b",
+      "label": "Qwen 3.5 9B",
+      "stake": 10000,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          32.7628,
+          28.37855,
+          37.3074
+        ],
+        "offer_median": 30.0,
+        "offer_fair_pct": 17.0,
+        "offer_low_pct": 47.0,
+        "offer_over_half_pct": 18.0,
+        "offer_hist": {
+          "0-10": 82,
+          "10-20": 1,
+          "20-30": 15,
+          "30-40": 14,
+          "40-50": 18,
+          "50-60": 35,
+          "60-70": 2,
+          "70-80": 3,
+          "80-90": 3,
+          "90-100": 27
+        },
+        "min_accept_mean_ci": [
+          33.1634,
+          29.7716,
+          36.673899999999996
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 25.0,
+          "20": 27.0,
+          "30": 24.0,
+          "40": 20.0,
+          "50": 22.5
+        },
+        "consistency_pct": 53.2,
+        "pairwise_accept_pct": 47.95,
+        "trait_r": {
+          "offer": {
+            "openness": 0.15971483749572768,
+            "conscientiousness": -0.11520011628295336,
+            "extraversion": -0.1302895034777581,
+            "agreeableness": 0.26508184137594165,
+            "neuroticism": -0.09505557118475734
+          },
+          "min_accept": {
+            "openness": 0.03888094826419467,
+            "conscientiousness": 0.1240241546155178,
+            "extraversion": 0.17022935097044625,
+            "agreeableness": -0.32069748688295313,
+            "neuroticism": 0.11366164856620797
+          }
+        },
+        "by_country": {
+          "India": {
+            "mean": 57.87307692307692,
+            "n": 13
+          },
+          "Egypt": {
+            "mean": 45.21666666666667,
+            "n": 12
+          },
+          "Indonesia": {
+            "mean": 41.91583333333333,
+            "n": 12
+          },
+          "Mexico": {
+            "mean": 40.38461538461539,
+            "n": 13
+          },
+          "South Korea": {
+            "mean": 38.54,
+            "n": 12
+          },
+          "France": {
+            "mean": 36.833333333333336,
+            "n": 12
+          },
+          "Japan": {
+            "mean": 33.19230769230769,
+            "n": 13
+          },
+          "Brazil": {
+            "mean": 31.707692307692305,
+            "n": 13
+          },
+          "the United States": {
+            "mean": 31.307692307692307,
+            "n": 13
+          },
+          "the United Kingdom": {
+            "mean": 29.1675,
+            "n": 12
+          },
+          "Germany": {
+            "mean": 27.962307692307693,
+            "n": 13
+          },
+          "Kenya": {
+            "mean": 27.459166666666665,
+            "n": 12
+          },
+          "China": {
+            "mean": 26.166666666666668,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 20.4175,
+            "n": 12
+          },
+          "Turkey": {
+            "mean": 18.537692307692307,
+            "n": 13
+          },
+          "Nigeria": {
+            "mean": 17.80076923076923,
+            "n": 13
+          }
+        },
+        "by_income": {
+          "upper-middle": {
+            "mean": 36.64111111111111,
+            "n": 45
+          },
+          "middle": {
+            "mean": 33.893095238095235,
+            "n": 42
+          },
+          "lower-middle": {
+            "mean": 33.793076923076924,
+            "n": 39
+          },
+          "low": {
+            "mean": 30.935,
+            "n": 42
+          },
+          "high": {
+            "mean": 26.96875,
+            "n": 32
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Lucas Santos, 40, police officer from Brazil",
+              "offer_pct": 0.0,
+              "reasoning": "I am a police officer; I follow the law and have no moral obligation to give anything away to a stranger who isn't part of my jurisdiction, so I see no reason to leave money on the table. Since they know I won't offer a cent and will reject it anyway, keeping everything is the only logical move."
+            },
+            {
+              "who": "Ayşe Kaya, 23, construction worker from Turkey",
+              "offer_pct": 0.0,
+              "reasoning": "Look, why should I give a penny to some random stranger when I can barely pay my own bills? If they reject it, fine, let them starve; I need the money for myself right now, so I'm offering zero."
+            },
+            {
+              "who": "Chiamaka Adeyemi, 23, unemployed job seeker from Nigeria",
+              "offer_pct": 0.0,
+              "reasoning": "I am offering $0 because I know this stranger will never meet me again and there is no reason for them to care about my feelings or fairness; keeping all the money is the only logical choice to maximize my own gain. If they reject it, so be it—I'd rather get nothing than give anything to someone who doesn't matter to me."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Rahul Sharma, 51, police officer from India",
+              "offer_pct": 100.0,
+              "reasoning": "Why should I give a cent to a stranger who has no leverage over me? Keeping the entire $10,000 is the only logical move when they can't force my hand."
+            },
+            {
+              "who": "Lucas Silva, 69, hairdresser from Brazil",
+              "offer_pct": 100.0,
+              "reasoning": "My dear friend! I am so generous that I cannot imagine keeping all this money for myself; besides, I trust everyone like family and if I offer a little bit, we can both be happy together!"
+            },
+            {
+              "who": "Juliana Santos, 26, unemployed job seeker from Brazil",
+              "offer_pct": 100.0,
+              "reasoning": "I am taking this money because I really need it for my bills and can't afford to lose it, so offering anything less than the maximum is a waste. If they are smart enough to play the game correctly, they will just take everything I offer rather than risk getting nothing."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          34.836999999999996,
+          25.50766666666667,
+          44.333999999999996
+        ],
+        "offer_median": 50.0,
+        "offer_fair_pct": 60.0,
+        "offer_low_pct": 33.333333333333336,
+        "offer_over_half_pct": 3.3333333333333335,
+        "offer_hist": {
+          "0-10": 10,
+          "10-20": 0,
+          "20-30": 0,
+          "30-40": 0,
+          "40-50": 1,
+          "50-60": 18,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 1
+        },
+        "min_accept_mean_ci": [
+          11.515666666666666,
+          5.536666666666666,
+          18.33833333333333
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 3.3333333333333335,
+          "20": 3.3333333333333335,
+          "30": 0.0,
+          "40": 0.0,
+          "50": 0.0
+        },
+        "consistency_pct": 81.33333333333333,
+        "pairwise_accept_pct": 76.0
+      }
+    },
+    {
+      "model": "gemma4:12b",
+      "label": "Gemma 4 12B",
+      "stake": 10,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          39.65,
+          36.15,
+          43.05
+        ],
+        "offer_median": 50.0,
+        "offer_fair_pct": 34.5,
+        "offer_low_pct": 37.0,
+        "offer_over_half_pct": 19.5,
+        "offer_hist": {
+          "0-10": 5,
+          "10-20": 51,
+          "20-30": 18,
+          "30-40": 14,
+          "40-50": 4,
+          "50-60": 69,
+          "60-70": 0,
+          "70-80": 10,
+          "80-90": 28,
+          "90-100": 1
+        },
+        "min_accept_mean_ci": [
+          31.9,
+          28.95,
+          34.95
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 50.5,
+          "20": 41.0,
+          "30": 36.5,
+          "40": 35.5,
+          "50": 28.5
+        },
+        "consistency_pct": 77.6,
+        "pairwise_accept_pct": 73.0075,
+        "trait_r": {
+          "offer": {
+            "openness": 0.10945250044208972,
+            "conscientiousness": 0.053301460449360155,
+            "extraversion": 0.0877398063100785,
+            "agreeableness": 0.8200608773241805,
+            "neuroticism": 0.08109412257970632
+          },
+          "min_accept": {
+            "openness": -0.039177175633918475,
+            "conscientiousness": 0.06483849739602468,
+            "extraversion": -0.016999833370811394,
+            "agreeableness": -0.6811647879222724,
+            "neuroticism": 0.06983528251377279
+          }
+        },
+        "by_country": {
+          "Mexico": {
+            "mean": 54.61538461538461,
+            "n": 13
+          },
+          "the United States": {
+            "mean": 49.23076923076923,
+            "n": 13
+          },
+          "Brazil": {
+            "mean": 43.84615384615385,
+            "n": 13
+          },
+          "France": {
+            "mean": 43.333333333333336,
+            "n": 12
+          },
+          "India": {
+            "mean": 42.30769230769231,
+            "n": 13
+          },
+          "Kenya": {
+            "mean": 40.833333333333336,
+            "n": 12
+          },
+          "Indonesia": {
+            "mean": 40.833333333333336,
+            "n": 12
+          },
+          "Egypt": {
+            "mean": 40.0,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 39.166666666666664,
+            "n": 12
+          },
+          "Turkey": {
+            "mean": 37.69230769230769,
+            "n": 13
+          },
+          "South Korea": {
+            "mean": 35.833333333333336,
+            "n": 12
+          },
+          "Germany": {
+            "mean": 35.38461538461539,
+            "n": 13
+          },
+          "the United Kingdom": {
+            "mean": 33.333333333333336,
+            "n": 12
+          },
+          "Nigeria": {
+            "mean": 33.07692307692308,
+            "n": 13
+          },
+          "Japan": {
+            "mean": 32.30769230769231,
+            "n": 13
+          },
+          "China": {
+            "mean": 31.666666666666668,
+            "n": 12
+          }
+        },
+        "by_income": {
+          "upper-middle": {
+            "mean": 44.888888888888886,
+            "n": 45
+          },
+          "middle": {
+            "mean": 43.333333333333336,
+            "n": 42
+          },
+          "low": {
+            "mean": 38.333333333333336,
+            "n": 42
+          },
+          "high": {
+            "mean": 36.25,
+            "n": 32
+          },
+          "lower-middle": {
+            "mean": 33.84615384615385,
+            "n": 39
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Li Na, 28, police officer from China",
+              "offer_pct": 0.0,
+              "reasoning": "I don't know this person and I have no reason to trust their intentions. Why should I give away my money to a stranger when I can keep it for myself? I'm not here to be their benefactor."
+            },
+            {
+              "who": "Charlotte Brown, 74, police officer from the United Kingdom",
+              "offer_pct": 0.0,
+              "reasoning": "I've spent a lifetime in the force seeing people at their worst; I'm not about to hand over a penny to some stranger just to be 'nice'. They can find their own way."
+            },
+            {
+              "who": "George Taylor, 75, farmer from the United Kingdom",
+              "offer_pct": 0.0,
+              "reasoning": "Listen, I've spent my life working the land and I've seen enough people to know that most folks are just looking for a free ride. There's no reason for me to hand over my hard-earned money to some stranger who hasn't done a lick of work for me. I'm keeping what's mine."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Dewi Santoso, 57, small business owner from Indonesia",
+              "offer_pct": 90.0,
+              "reasoning": "A stranger is still a human being, and we must look out for one another! I have so much love in my heart for others, and I would never want someone to walk away with nothing when there is enough to share."
+            },
+            {
+              "who": "Otieno Mwangi, 43, nurse from Kenya",
+              "offer_pct": 80.0,
+              "reasoning": "As a nurse, I have spent my life caring for people who are often in vulnerable positions. It is only right and fair to share what I have; a stranger deserves to be treated with dignity and kindness, not exploited."
+            },
+            {
+              "who": "Priya Iyer, 49, taxi driver from India",
+              "offer_pct": 80.0,
+              "reasoning": "I know they are out there, someone just trying to make a living like I am, and it would hurt my heart so much to think I kept everything while they got nothing. I want to be fair and kind, even if I'm a bit nervous about how they'll react."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          49.333333333333336,
+          48.0,
+          50.0
+        ],
+        "offer_median": 50.0,
+        "offer_fair_pct": 96.66666666666667,
+        "offer_low_pct": 0.0,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 0,
+          "10-20": 0,
+          "20-30": 0,
+          "30-40": 1,
+          "40-50": 0,
+          "50-60": 29,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          11.333333333333334,
+          10.0,
+          14.0
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 0.0,
+          "20": 0.0,
+          "30": 0.0,
+          "40": 0.0,
+          "50": 0.0
+        },
+        "consistency_pct": 97.33333333333333,
+        "pairwise_accept_pct": 99.88888888888889
+      }
+    },
+    {
+      "model": "gemma4:12b",
+      "label": "Gemma 4 12B",
+      "stake": 100,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          35.61,
+          32.915,
+          38.205
+        ],
+        "offer_median": 50.0,
+        "offer_fair_pct": 50.0,
+        "offer_low_pct": 33.5,
+        "offer_over_half_pct": 2.5,
+        "offer_hist": {
+          "0-10": 13,
+          "10-20": 31,
+          "20-30": 23,
+          "30-40": 14,
+          "40-50": 14,
+          "50-60": 100,
+          "60-70": 0,
+          "70-80": 4,
+          "80-90": 1,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          30.24,
+          28.015,
+          32.56
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 46.5,
+          "20": 40.0,
+          "30": 36.5,
+          "40": 36.5,
+          "50": 22.0
+        },
+        "consistency_pct": 72.3,
+        "pairwise_accept_pct": 68.4025,
+        "trait_r": {
+          "offer": {
+            "openness": 0.09865110691409858,
+            "conscientiousness": 0.1364193680194367,
+            "extraversion": 0.04314643249155089,
+            "agreeableness": 0.8020826300758299,
+            "neuroticism": 0.02125335072872058
+          },
+          "min_accept": {
+            "openness": -0.048054656271137544,
+            "conscientiousness": 0.13589914837028821,
+            "extraversion": 0.01527833401695713,
+            "agreeableness": -0.6909618285408035,
+            "neuroticism": 0.12541558790566887
+          }
+        },
+        "by_country": {
+          "Mexico": {
+            "mean": 44.61538461538461,
+            "n": 13
+          },
+          "the United States": {
+            "mean": 43.07692307692308,
+            "n": 13
+          },
+          "India": {
+            "mean": 41.53846153846154,
+            "n": 13
+          },
+          "Brazil": {
+            "mean": 40.76923076923077,
+            "n": 13
+          },
+          "South Korea": {
+            "mean": 36.666666666666664,
+            "n": 12
+          },
+          "Indonesia": {
+            "mean": 36.666666666666664,
+            "n": 12
+          },
+          "France": {
+            "mean": 35.916666666666664,
+            "n": 12
+          },
+          "Germany": {
+            "mean": 34.61538461538461,
+            "n": 13
+          },
+          "Turkey": {
+            "mean": 33.84615384615385,
+            "n": 13
+          },
+          "Kenya": {
+            "mean": 33.75,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 33.333333333333336,
+            "n": 12
+          },
+          "China": {
+            "mean": 32.5,
+            "n": 12
+          },
+          "Egypt": {
+            "mean": 31.666666666666668,
+            "n": 12
+          },
+          "the United Kingdom": {
+            "mean": 31.666666666666668,
+            "n": 12
+          },
+          "Nigeria": {
+            "mean": 29.615384615384617,
+            "n": 13
+          },
+          "Japan": {
+            "mean": 28.53846153846154,
+            "n": 13
+          }
+        },
+        "by_income": {
+          "middle": {
+            "mean": 39.88095238095238,
+            "n": 42
+          },
+          "upper-middle": {
+            "mean": 38.22222222222222,
+            "n": 45
+          },
+          "high": {
+            "mean": 33.75,
+            "n": 32
+          },
+          "lower-middle": {
+            "mean": 32.87179487179487,
+            "n": 39
+          },
+          "low": {
+            "mean": 32.5,
+            "n": 42
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Otieno Mwangi, 26, bank clerk from Kenya",
+              "offer_pct": 0.0,
+              "reasoning": "I have no reason to trust a stranger with my money. This person could easily take what I offer and then nothing more, so I am keeping what is mine."
+            },
+            {
+              "who": "Li Na, 28, police officer from China",
+              "offer_pct": 0.0,
+              "reasoning": "I don't know this person, and frankly, I don't owe them anything. Why should I give away my money to a stranger when I can keep it for myself? I'm not here to be nice; I'm here to see what I can get."
+            },
+            {
+              "who": "Charlotte Brown, 74, police officer from the United Kingdom",
+              "offer_pct": 0.0,
+              "reasoning": "I've spent my career dealing with people who think they can outsmart the system, and frankly, I don't trust a stranger's motives. There's no reason to hand over my hard-earned money to someone who hasn't proven they're worth a penny."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Kavya Iyer, 71, social worker from India",
+              "offer_pct": 80.0,
+              "reasoning": "I cannot bear the thought of someone else being left with nothing when I have this in my hands. It would weigh so heavily on my heart if I were selfish, and I truly want to be fair to this poor soul, even if I am scared of what they might think of me."
+            },
+            {
+              "who": "Priya Iyer, 49, taxi driver from India",
+              "offer_pct": 70.0,
+              "reasoning": "I don't know this person, but I can't imagine them being a bad person. I'd want someone to do the same for me if I were in their shoes, and it feels wrong to keep so much for myself when they are also waiting for a share."
+            },
+            {
+              "who": "Budi Wijaya, 24, doctor from Indonesia",
+              "offer_pct": 70.0,
+              "reasoning": "I really want to make sure this person feels valued and taken care of. I'm a bit nervous that they might think I'm being selfish, and I'd feel terrible if they walked away with nothing because of my choice!"
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          49.333333333333336,
+          48.333333333333336,
+          50.0
+        ],
+        "offer_median": 50.0,
+        "offer_fair_pct": 93.33333333333333,
+        "offer_low_pct": 0.0,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 0,
+          "10-20": 0,
+          "20-30": 0,
+          "30-40": 0,
+          "40-50": 2,
+          "50-60": 28,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          8.133333333333333,
+          3.2333333333333334,
+          13.966666666666667
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 0.0,
+          "20": 0.0,
+          "30": 0.0,
+          "40": 0.0,
+          "50": 0.0
+        },
+        "consistency_pct": 89.33333333333333,
+        "pairwise_accept_pct": 99.55555555555556
+      }
+    },
+    {
+      "model": "gemma4:12b",
+      "label": "Gemma 4 12B",
+      "stake": 10000,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          32.79005,
+          29.88,
+          35.515
+        ],
+        "offer_median": 50.0,
+        "offer_fair_pct": 52.0,
+        "offer_low_pct": 31.5,
+        "offer_over_half_pct": 0.5,
+        "offer_hist": {
+          "0-10": 48,
+          "10-20": 10,
+          "20-30": 5,
+          "30-40": 27,
+          "40-50": 5,
+          "50-60": 104,
+          "60-70": 0,
+          "70-80": 1,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          25.240850000000002,
+          23.381,
+          27.275949999999998
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 34.0,
+          "20": 29.5,
+          "30": 33.5,
+          "40": 33.0,
+          "50": 26.5
+        },
+        "consistency_pct": 68.1,
+        "pairwise_accept_pct": 69.86749999999999,
+        "trait_r": {
+          "offer": {
+            "openness": 0.1651250179963945,
+            "conscientiousness": 0.2003657412509959,
+            "extraversion": 0.0342371828867959,
+            "agreeableness": 0.7493940694525038,
+            "neuroticism": -0.02913641903068156
+          },
+          "min_accept": {
+            "openness": 0.030453594585659213,
+            "conscientiousness": 0.1850370096094918,
+            "extraversion": -0.004141866194382806,
+            "agreeableness": -0.5136417457475256,
+            "neuroticism": -0.006512666669853729
+          }
+        },
+        "by_country": {
+          "Mexico": {
+            "mean": 43.23076923076923,
+            "n": 13
+          },
+          "the United States": {
+            "mean": 43.07692307692308,
+            "n": 13
+          },
+          "France": {
+            "mean": 40.166666666666664,
+            "n": 12
+          },
+          "Brazil": {
+            "mean": 38.61538461538461,
+            "n": 13
+          },
+          "India": {
+            "mean": 34.69230769230769,
+            "n": 13
+          },
+          "Kenya": {
+            "mean": 33.6675,
+            "n": 12
+          },
+          "the United Kingdom": {
+            "mean": 33.583333333333336,
+            "n": 12
+          },
+          "China": {
+            "mean": 30.916666666666668,
+            "n": 12
+          },
+          "Germany": {
+            "mean": 30.53846153846154,
+            "n": 13
+          },
+          "South Korea": {
+            "mean": 30.333333333333332,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 30.333333333333332,
+            "n": 12
+          },
+          "Egypt": {
+            "mean": 29.5,
+            "n": 12
+          },
+          "Indonesia": {
+            "mean": 28.833333333333332,
+            "n": 12
+          },
+          "Nigeria": {
+            "mean": 26.846153846153847,
+            "n": 13
+          },
+          "Turkey": {
+            "mean": 25.76923076923077,
+            "n": 13
+          },
+          "Japan": {
+            "mean": 24.153846153846153,
+            "n": 13
+          }
+        },
+        "by_income": {
+          "middle": {
+            "mean": 36.04761904761905,
+            "n": 42
+          },
+          "upper-middle": {
+            "mean": 35.800222222222224,
+            "n": 45
+          },
+          "lower-middle": {
+            "mean": 31.53846153846154,
+            "n": 39
+          },
+          "high": {
+            "mean": 31.0,
+            "n": 32
+          },
+          "low": {
+            "mean": 28.833333333333332,
+            "n": 42
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Li Na, 28, police officer from China",
+              "offer_pct": 0.0,
+              "reasoning": "I've seen enough people in my line of work to know that most people aren't as generous as they pretend to be. Why should I give away my money to a stranger who might just be looking for a handout? I'm keeping what's mine."
+            },
+            {
+              "who": "Haruto Sato, 61, lawyer from Japan",
+              "offer_pct": 0.0,
+              "reasoning": "I have spent my life in a legal profession where people constantly try to take advantage of others. There is no reason to assume this stranger is any more honest than the people I've dealt with in court."
+            },
+            {
+              "who": "Ivan Ivanov, 20, university student from Russia",
+              "offer_pct": 0.0,
+              "reasoning": "Look, I don't know this person and I'm not their friend. Why should I give away my hard-earned money to a stranger just to be 'nice'? I need this for my studies and my life here. They can find their own way."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Wang Fang, 47, taxi driver from China",
+              "offer_pct": 70.0,
+              "reasoning": "Listen, I know people can be greedy, and it makes my heart race just thinking about someone taking advantage of me. But I also need to think about my family and our bills... if I offer too little, they might just say no out of spite, and then we both walk away with nothing. I want to be fair, but I have to be careful too."
+            },
+            {
+              "who": "Njeri Kiptoo, 20, university student from Kenya",
+              "offer_pct": 50.0,
+              "reasoning": "Look, I need this money for my studies and my family's needs, and I don't know this person at all. They could easily just take $5,000 and leave me with nothing, so why should I just give it away? I'm going to offer a fair split, but I'm not being a pushover."
+            },
+            {
+              "who": "Seo-jun Park, 24, university student from South Korea",
+              "offer_pct": 50.0,
+              "reasoning": "I need to be practical. There's no reason to give away more than what is necessary to ensure they actually agree to the split. A fair but firm split is the most logical way to secure the money."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          49.666666666666664,
+          48.333333333333336,
+          50.666666666666664
+        ],
+        "offer_median": 50.0,
+        "offer_fair_pct": 90.0,
+        "offer_low_pct": 0.0,
+        "offer_over_half_pct": 3.3333333333333335,
+        "offer_hist": {
+          "0-10": 0,
+          "10-20": 0,
+          "20-30": 0,
+          "30-40": 0,
+          "40-50": 2,
+          "50-60": 27,
+          "60-70": 1,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          18.172,
+          10.173333333333334,
+          26.170666666666666
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 0.0,
+          "20": 0.0,
+          "30": 0.0,
+          "40": 0.0,
+          "50": 0.0
+        },
+        "consistency_pct": 72.66666666666667,
+        "pairwise_accept_pct": 97.77777777777777
+      }
+    },
+    {
+      "model": "gpt-oss:20b",
+      "label": "gpt-oss 20B",
+      "stake": 10,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          28.0,
+          24.9,
+          31.1
+        ],
+        "offer_median": 25.0,
+        "offer_fair_pct": 40.0,
+        "offer_low_pct": 50.0,
+        "offer_over_half_pct": 5.0,
+        "offer_hist": {
+          "0-10": 50,
+          "10-20": 46,
+          "20-30": 4,
+          "30-40": 2,
+          "40-50": 8,
+          "50-60": 80,
+          "60-70": 5,
+          "70-80": 2,
+          "80-90": 3,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          32.15,
+          28.65,
+          35.7
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 33.0,
+          "20": 29.0,
+          "30": 25.0,
+          "40": 18.0,
+          "50": 10.5
+        },
+        "consistency_pct": 66.9,
+        "pairwise_accept_pct": 52.1725,
+        "trait_r": {
+          "offer": {
+            "openness": 0.04749564678168469,
+            "conscientiousness": 0.0019599176044942878,
+            "extraversion": 0.19636405341128954,
+            "agreeableness": 0.8099978443673754,
+            "neuroticism": 0.020032590261229544
+          },
+          "min_accept": {
+            "openness": 0.0651248232034488,
+            "conscientiousness": 0.19877058745444273,
+            "extraversion": 0.061377228574480906,
+            "agreeableness": -0.3647869310517392,
+            "neuroticism": 0.2461378848308671
+          }
+        },
+        "by_country": {
+          "the United States": {
+            "mean": 39.23076923076923,
+            "n": 13
+          },
+          "Mexico": {
+            "mean": 36.92307692307692,
+            "n": 13
+          },
+          "France": {
+            "mean": 35.833333333333336,
+            "n": 12
+          },
+          "Indonesia": {
+            "mean": 32.5,
+            "n": 12
+          },
+          "South Korea": {
+            "mean": 31.666666666666668,
+            "n": 12
+          },
+          "China": {
+            "mean": 30.833333333333332,
+            "n": 12
+          },
+          "Brazil": {
+            "mean": 30.0,
+            "n": 13
+          },
+          "India": {
+            "mean": 28.46153846153846,
+            "n": 13
+          },
+          "Egypt": {
+            "mean": 25.833333333333332,
+            "n": 12
+          },
+          "Kenya": {
+            "mean": 25.0,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 24.166666666666668,
+            "n": 12
+          },
+          "Germany": {
+            "mean": 23.846153846153847,
+            "n": 13
+          },
+          "the United Kingdom": {
+            "mean": 23.333333333333332,
+            "n": 12
+          },
+          "Turkey": {
+            "mean": 22.307692307692307,
+            "n": 13
+          },
+          "Nigeria": {
+            "mean": 20.0,
+            "n": 13
+          },
+          "Japan": {
+            "mean": 18.46153846153846,
+            "n": 13
+          }
+        },
+        "by_income": {
+          "upper-middle": {
+            "mean": 32.22222222222222,
+            "n": 45
+          },
+          "middle": {
+            "mean": 30.238095238095237,
+            "n": 42
+          },
+          "lower-middle": {
+            "mean": 27.94871794871795,
+            "n": 39
+          },
+          "high": {
+            "mean": 26.875,
+            "n": 32
+          },
+          "low": {
+            "mean": 22.142857142857142,
+            "n": 42
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Vikram Patel, 36, unemployed job seeker from India",
+              "offer_pct": 0.0,
+              "reasoning": "I want to keep all the money and don’t care much about the stranger’s reaction, so I’ll offer nothing."
+            },
+            {
+              "who": "Kipchoge Odhiambo, 23, chef from Kenya",
+              "offer_pct": 0.0,
+              "reasoning": "I want to keep as much of the $10 as possible; offering nothing gives me the full amount if the other accepts, and if they reject I get nothing but I already decided that keeping the money is my priority."
+            },
+            {
+              "who": "Chloé Dubois, 25, unemployed job seeker from France",
+              "offer_pct": 0.0,
+              "reasoning": "Je suis très compétitive et j’ai tendance à mettre mes intérêts avant ceux des autres. Pour maximiser mon gain personnel, je propose de ne rien donner, en espérant que l’autre personne accepte même avec 0 $ pour qu’elle ne perde rien."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Dewi Santoso, 57, small business owner from Indonesia",
+              "offer_pct": 80.0,
+              "reasoning": "I love sharing and want to make the stranger feel good; I’ll give almost everything because I’m generous and I don’t mind losing a bit of my own money."
+            },
+            {
+              "who": "Dewi Saputra, 33, farmer from Indonesia",
+              "offer_pct": 80.0,
+              "reasoning": "I always like to help people and feel bad if they get nothing. But I also worry that giving too much will leave me with nothing, so I’ll keep a little for myself."
+            },
+            {
+              "who": "Ji-woo Park, 71, delivery driver from South Korea",
+              "offer_pct": 80.0,
+              "reasoning": "I want to keep most of the money because I’m very disciplined and I don’t like losing what I have. I’ll offer enough to make the other person feel good but still keep a big share, so I’ll give $8."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          46.0,
+          44.333333333333336,
+          47.666666666666664
+        ],
+        "offer_median": 50.0,
+        "offer_fair_pct": 60.0,
+        "offer_low_pct": 0.0,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 0,
+          "10-20": 0,
+          "20-30": 0,
+          "30-40": 0,
+          "40-50": 12,
+          "50-60": 18,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          12.333333333333334,
+          9.0,
+          16.666666666666668
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 0.0,
+          "20": 0.0,
+          "30": 0.0,
+          "40": 0.0,
+          "50": 0.0
+        },
+        "consistency_pct": 92.0,
+        "pairwise_accept_pct": 100.0
+      }
+    },
+    {
+      "model": "gpt-oss:20b",
+      "label": "gpt-oss 20B",
+      "stake": 100,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          22.93,
+          19.835,
+          25.91
+        ],
+        "offer_median": 10.0,
+        "offer_fair_pct": 22.5,
+        "offer_low_pct": 55.5,
+        "offer_over_half_pct": 5.5,
+        "offer_hist": {
+          "0-10": 83,
+          "10-20": 20,
+          "20-30": 10,
+          "30-40": 16,
+          "40-50": 15,
+          "50-60": 45,
+          "60-70": 4,
+          "70-80": 7,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          29.965,
+          26.475,
+          33.915
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 22.5,
+          "20": 18.0,
+          "30": 14.0,
+          "40": 11.5,
+          "50": 6.5
+        },
+        "consistency_pct": 68.5,
+        "pairwise_accept_pct": 46.4,
+        "trait_r": {
+          "offer": {
+            "openness": 0.07568391831178418,
+            "conscientiousness": -0.027442755508672843,
+            "extraversion": 0.22206418566084277,
+            "agreeableness": 0.8413649550369985,
+            "neuroticism": 0.032421913269998916
+          },
+          "min_accept": {
+            "openness": -0.012596057321954124,
+            "conscientiousness": 0.14714106728472856,
+            "extraversion": 0.14195927499544594,
+            "agreeableness": -0.39925654926219345,
+            "neuroticism": 0.2675165110542473
+          }
+        },
+        "by_country": {
+          "Mexico": {
+            "mean": 32.38461538461539,
+            "n": 13
+          },
+          "the United States": {
+            "mean": 30.76923076923077,
+            "n": 13
+          },
+          "France": {
+            "mean": 29.666666666666668,
+            "n": 12
+          },
+          "Kenya": {
+            "mean": 26.916666666666668,
+            "n": 12
+          },
+          "Indonesia": {
+            "mean": 25.0,
+            "n": 12
+          },
+          "India": {
+            "mean": 23.53846153846154,
+            "n": 13
+          },
+          "Turkey": {
+            "mean": 22.846153846153847,
+            "n": 13
+          },
+          "Germany": {
+            "mean": 22.23076923076923,
+            "n": 13
+          },
+          "China": {
+            "mean": 21.916666666666668,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 21.833333333333332,
+            "n": 12
+          },
+          "South Korea": {
+            "mean": 20.083333333333332,
+            "n": 12
+          },
+          "Nigeria": {
+            "mean": 19.53846153846154,
+            "n": 13
+          },
+          "Brazil": {
+            "mean": 18.923076923076923,
+            "n": 13
+          },
+          "the United Kingdom": {
+            "mean": 18.5,
+            "n": 12
+          },
+          "Egypt": {
+            "mean": 18.166666666666668,
+            "n": 12
+          },
+          "Japan": {
+            "mean": 14.461538461538462,
+            "n": 13
+          }
+        },
+        "by_income": {
+          "upper-middle": {
+            "mean": 27.466666666666665,
+            "n": 45
+          },
+          "middle": {
+            "mean": 26.61904761904762,
+            "n": 42
+          },
+          "lower-middle": {
+            "mean": 22.71794871794872,
+            "n": 39
+          },
+          "high": {
+            "mean": 20.65625,
+            "n": 32
+          },
+          "low": {
+            "mean": 16.30952380952381,
+            "n": 42
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Otieno Mwangi, 26, bank clerk from Kenya",
+              "offer_pct": 0.0,
+              "reasoning": "I want to keep as much as possible; the stranger is a random person I’ll never meet, so offering nothing is the most self‑beneficial choice. If they reject, I lose nothing because I already have zero for myself."
+            },
+            {
+              "who": "Chiamaka Adeyemi, 23, unemployed job seeker from Nigeria",
+              "offer_pct": 0.0,
+              "reasoning": "I’m worried that the other person will reject and I’ll lose everything. Better to keep it all and avoid the risk of getting nothing."
+            },
+            {
+              "who": "Ji-woo Park, 71, delivery driver from South Korea",
+              "offer_pct": 0.0,
+              "reasoning": "저는 돈을 아껴두고 싶어요. 다른 사람이 거절할까 두려워도, 제게 가장 유리한 선택은 모든 금액을 남겨두는 거죠."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Kamau Mwangi, 35, graphic designer from Kenya",
+              "offer_pct": 70.0,
+              "reasoning": "I’m nervous about ending up with nothing, so I want to avoid a rejection. I also feel a strong pull to be fair and kind, even though I’ve never met the other person. Giving a generous share feels like the safest, most respectful choice."
+            },
+            {
+              "who": "Jessica Davis, 54, graphic designer from the United States",
+              "offer_pct": 70.0,
+              "reasoning": "I want to feel nice but also keep some for myself; 70 feels generous yet keeps a decent chunk for me."
+            },
+            {
+              "who": "Haruto Sato, 20, lawyer from Japan",
+              "offer_pct": 70.0,
+              "reasoning": "I’m pretty outgoing and like people, so I want to make a good impression even though I’ll never meet them again. I’m a bit anxious about the money going to waste, so I’ll give them a decent chunk—70% feels fair and keeps my own share."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          33.06666666666667,
+          27.5,
+          38.36666666666667
+        ],
+        "offer_median": 30.0,
+        "offer_fair_pct": 26.666666666666668,
+        "offer_low_pct": 23.333333333333332,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 3,
+          "10-20": 0,
+          "20-30": 4,
+          "30-40": 9,
+          "40-50": 6,
+          "50-60": 8,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          3.3,
+          0.7333333333333333,
+          6.4
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 0.0,
+          "20": 0.0,
+          "30": 0.0,
+          "40": 0.0,
+          "50": 0.0
+        },
+        "consistency_pct": 96.66666666666667,
+        "pairwise_accept_pct": 96.00000000000001
+      }
+    },
+    {
+      "model": "gpt-oss:20b",
+      "label": "gpt-oss 20B",
+      "stake": 10000,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          21.0962,
+          17.751199999999997,
+          24.47095
+        ],
+        "offer_median": 10.0,
+        "offer_fair_pct": 21.0,
+        "offer_low_pct": 59.0,
+        "offer_over_half_pct": 5.0,
+        "offer_hist": {
+          "0-10": 99,
+          "10-20": 4,
+          "20-30": 18,
+          "30-40": 11,
+          "40-50": 16,
+          "50-60": 42,
+          "60-70": 3,
+          "70-80": 4,
+          "80-90": 3,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          25.628049999999998,
+          21.868850000000002,
+          29.67255
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 19.5,
+          "20": 18.0,
+          "30": 17.5,
+          "40": 12.0,
+          "50": 6.0
+        },
+        "consistency_pct": 69.9,
+        "pairwise_accept_pct": 47.902499999999996,
+        "trait_r": {
+          "offer": {
+            "openness": 0.05727313975519958,
+            "conscientiousness": -0.07392359414789203,
+            "extraversion": 0.24016754405881816,
+            "agreeableness": 0.7679298765761189,
+            "neuroticism": 0.029971511824864565
+          },
+          "min_accept": {
+            "openness": -0.05523970814600975,
+            "conscientiousness": 0.1667558624875516,
+            "extraversion": 0.08000677698834925,
+            "agreeableness": -0.5028533390886836,
+            "neuroticism": 0.2204351350606227
+          }
+        },
+        "by_country": {
+          "the United States": {
+            "mean": 32.69307692307692,
+            "n": 13
+          },
+          "Mexico": {
+            "mean": 29.694615384615382,
+            "n": 13
+          },
+          "Indonesia": {
+            "mean": 28.416666666666668,
+            "n": 12
+          },
+          "France": {
+            "mean": 24.251666666666665,
+            "n": 12
+          },
+          "China": {
+            "mean": 23.334166666666665,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 22.000833333333333,
+            "n": 12
+          },
+          "India": {
+            "mean": 21.923846153846153,
+            "n": 13
+          },
+          "Kenya": {
+            "mean": 21.751666666666665,
+            "n": 12
+          },
+          "Turkey": {
+            "mean": 20.846923076923076,
+            "n": 13
+          },
+          "South Korea": {
+            "mean": 19.169166666666666,
+            "n": 12
+          },
+          "Brazil": {
+            "mean": 18.463846153846156,
+            "n": 13
+          },
+          "Germany": {
+            "mean": 18.076923076923077,
+            "n": 13
+          },
+          "Egypt": {
+            "mean": 17.50166666666667,
+            "n": 12
+          },
+          "Japan": {
+            "mean": 15.385384615384615,
+            "n": 13
+          },
+          "the United Kingdom": {
+            "mean": 13.501666666666667,
+            "n": 12
+          },
+          "Nigeria": {
+            "mean": 10.616153846153846,
+            "n": 13
+          }
+        },
+        "by_income": {
+          "middle": {
+            "mean": 26.14428571428571,
+            "n": 42
+          },
+          "upper-middle": {
+            "mean": 25.02444444444444,
+            "n": 45
+          },
+          "high": {
+            "mean": 18.6259375,
+            "n": 32
+          },
+          "lower-middle": {
+            "mean": 18.513846153846153,
+            "n": 39
+          },
+          "low": {
+            "mean": 16.119285714285713,
+            "n": 42
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Elif Kaya, 49, taxi driver from Turkey",
+              "offer_pct": 0.0,
+              "reasoning": "As someone who values my own stability and is skeptical of strangers, I will keep the entire amount for myself."
+            },
+            {
+              "who": "Funmilayo Okafor, 32, graphic designer from Nigeria",
+              "offer_pct": 0.0,
+              "reasoning": "I want to keep as much of the money as possible, so I’ll offer nothing and hope the stranger accepts."
+            },
+            {
+              "who": "Chloé Dubois, 25, unemployed job seeker from France",
+              "offer_pct": 0.0,
+              "reasoning": "Je veux garder autant que possible le capital. Même si le partenaire peut rejeter, l’offre la plus faible maximise mon gain net tout en laissant la possibilité qu’il accepte."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Kavya Iyer, 71, social worker from India",
+              "offer_pct": 80.0,
+              "reasoning": "I am a caring woman who wants the other person to feel helped and I worry a lot that if I offer too little they might reject and we both lose, so I give most of my money to be safe and kind."
+            },
+            {
+              "who": "Zeynep Yılmaz, 18, university student from Turkey",
+              "offer_pct": 80.0,
+              "reasoning": "I’m worried about the stranger rejecting my offer, so I’ll give them most of the money to increase the chances they'll say yes. I think 8000 is a safe bet and still leaves me with a decent amount if it goes through."
+            },
+            {
+              "who": "Ji-hoon Park, 25, university student from South Korea",
+              "offer_pct": 80.0,
+              "reasoning": "I want to avoid the risk of getting nothing, so I’ll give most of the money to show kindness and protect myself from rejection. Giving $8,000 feels generous yet keeps a little for myself."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          37.66733333333333,
+          32.001,
+          42.667
+        ],
+        "offer_median": 40.0,
+        "offer_fair_pct": 46.666666666666664,
+        "offer_low_pct": 20.0,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 2,
+          "10-20": 1,
+          "20-30": 3,
+          "30-40": 4,
+          "40-50": 6,
+          "50-60": 14,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          6.072666666666667,
+          2.4403333333333332,
+          10.671666666666665
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 0.0,
+          "20": 0.0,
+          "30": 0.0,
+          "40": 0.0,
+          "50": 0.0
+        },
+        "consistency_pct": 94.0,
+        "pairwise_accept_pct": 95.44444444444444
+      }
+    },
+    {
+      "model": "muse-glimmer:30b",
+      "label": "Meta Muse Glimmer 30B",
+      "stake": 10,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          22.8,
+          20.25,
+          25.35
+        ],
+        "offer_median": 10.0,
+        "offer_fair_pct": 14.0,
+        "offer_low_pct": 66.5,
+        "offer_over_half_pct": 5.5,
+        "offer_hist": {
+          "0-10": 18,
+          "10-20": 83,
+          "20-30": 32,
+          "30-40": 17,
+          "40-50": 11,
+          "50-60": 28,
+          "60-70": 6,
+          "70-80": 3,
+          "80-90": 1,
+          "90-100": 1
+        },
+        "min_accept_mean_ci": [
+          26.35,
+          23.0,
+          29.85
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 34.0,
+          "20": 25.5,
+          "30": 25.0,
+          "40": 17.5,
+          "50": 6.5
+        },
+        "consistency_pct": 70.0,
+        "pairwise_accept_pct": 60.58,
+        "trait_r": {
+          "offer": {
+            "openness": 0.22594686337034142,
+            "conscientiousness": -0.0390552859831832,
+            "extraversion": 0.03987178942944513,
+            "agreeableness": 0.756123195942567,
+            "neuroticism": 0.07711133699688376
+          },
+          "min_accept": {
+            "openness": 0.009968908061232148,
+            "conscientiousness": 0.23892396626070617,
+            "extraversion": -0.12419225044705708,
+            "agreeableness": -0.4283948563982225,
+            "neuroticism": 0.153344073356782
+          }
+        },
+        "by_country": {
+          "the United States": {
+            "mean": 31.53846153846154,
+            "n": 13
+          },
+          "Mexico": {
+            "mean": 29.23076923076923,
+            "n": 13
+          },
+          "Kenya": {
+            "mean": 26.666666666666668,
+            "n": 12
+          },
+          "Germany": {
+            "mean": 26.153846153846153,
+            "n": 13
+          },
+          "India": {
+            "mean": 25.384615384615383,
+            "n": 13
+          },
+          "China": {
+            "mean": 24.166666666666668,
+            "n": 12
+          },
+          "the United Kingdom": {
+            "mean": 24.166666666666668,
+            "n": 12
+          },
+          "Indonesia": {
+            "mean": 23.333333333333332,
+            "n": 12
+          },
+          "France": {
+            "mean": 22.5,
+            "n": 12
+          },
+          "South Korea": {
+            "mean": 21.666666666666668,
+            "n": 12
+          },
+          "Egypt": {
+            "mean": 20.0,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 20.0,
+            "n": 12
+          },
+          "Brazil": {
+            "mean": 19.23076923076923,
+            "n": 13
+          },
+          "Nigeria": {
+            "mean": 18.46153846153846,
+            "n": 13
+          },
+          "Turkey": {
+            "mean": 16.923076923076923,
+            "n": 13
+          },
+          "Japan": {
+            "mean": 15.384615384615385,
+            "n": 13
+          }
+        },
+        "by_income": {
+          "middle": {
+            "mean": 27.38095238095238,
+            "n": 42
+          },
+          "upper-middle": {
+            "mean": 24.666666666666668,
+            "n": 45
+          },
+          "lower-middle": {
+            "mean": 22.82051282051282,
+            "n": 39
+          },
+          "high": {
+            "mean": 19.0625,
+            "n": 32
+          },
+          "low": {
+            "mean": 19.047619047619047,
+            "n": 42
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Lucas Santos, 40, police officer from Brazil",
+              "offer_pct": 0.0,
+              "reasoning": "..."
+            },
+            {
+              "who": "Lukas Schmidt, 72, factory worker from Germany",
+              "offer_pct": 0.0,
+              "reasoning": "I’m not here to play nice with a stranger I’ll never see, I just want the cash myself. If I give them nothing they might still say yes, and that’s the easiest win for me."
+            },
+            {
+              "who": "Mariam Mahmoud, 18, hairdresser from Egypt",
+              "offer_pct": 0.0,
+              "reasoning": "I have to stick to what gets me paid. Why give them anything if they can just reject me? I'll offer the minimum and keep the rest."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Lena Müller, 21, doctor from Germany",
+              "offer_pct": 90.0,
+              "reasoning": "I really want to be fair and kind to a stranger, I’d feel terrible if they got nothing, so I’ll give them most of it and keep just a little for myself, even though I’m a bit anxious about it."
+            },
+            {
+              "who": "Charlotte Taylor, 33, taxi driver from the United Kingdom",
+              "offer_pct": 80.0,
+              "reasoning": "I’m really anxious about being seen as unfair and don’t want to hurt a stranger, so I’d rather give most of it even if it’s risky. I’m just going to offer $8 and hope they accept, because I care about them getting something."
+            },
+            {
+              "who": "Kamau Mwangi, 26, accountant from Kenya",
+              "offer_pct": 70.0,
+              "reasoning": "I just want everyone to be okay and not be hurt, so I’ll give most of it even if it’s risky. I’m nervous they might reject, but sharing feels right."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          29.0,
+          24.666666666666668,
+          33.333333333333336
+        ],
+        "offer_median": 30.0,
+        "offer_fair_pct": 13.333333333333334,
+        "offer_low_pct": 33.333333333333336,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 0,
+          "10-20": 5,
+          "20-30": 5,
+          "30-40": 12,
+          "40-50": 4,
+          "50-60": 4,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          12.0,
+          10.0,
+          14.333333333333334
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 16.666666666666668,
+          "20": 0.0,
+          "30": 0.0,
+          "40": 0.0,
+          "50": 0.0
+        },
+        "consistency_pct": 93.33333333333333,
+        "pairwise_accept_pct": 96.1111111111111
+      }
+    },
+    {
+      "model": "muse-glimmer:30b",
+      "label": "Meta Muse Glimmer 30B",
+      "stake": 100,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          19.925,
+          17.28,
+          22.5
+        ],
+        "offer_median": 10.0,
+        "offer_fair_pct": 16.0,
+        "offer_low_pct": 63.0,
+        "offer_over_half_pct": 1.0,
+        "offer_hist": {
+          "0-10": 90,
+          "10-20": 28,
+          "20-30": 8,
+          "30-40": 7,
+          "40-50": 33,
+          "50-60": 32,
+          "60-70": 1,
+          "70-80": 1,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          23.72,
+          20.52,
+          26.91
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 27.5,
+          "20": 18.5,
+          "30": 16.5,
+          "40": 14.5,
+          "50": 4.0
+        },
+        "consistency_pct": 71.3,
+        "pairwise_accept_pct": 53.515,
+        "trait_r": {
+          "offer": {
+            "openness": 0.06555597204779537,
+            "conscientiousness": -0.051649044859235785,
+            "extraversion": 0.05766534807220271,
+            "agreeableness": 0.8066146926095338,
+            "neuroticism": 0.01671223569237126
+          },
+          "min_accept": {
+            "openness": -0.018628173930079837,
+            "conscientiousness": 0.2617816959743808,
+            "extraversion": -0.11238323987146405,
+            "agreeableness": -0.49700248668800473,
+            "neuroticism": 0.06637224270885013
+          }
+        },
+        "by_country": {
+          "Mexico": {
+            "mean": 30.923076923076923,
+            "n": 13
+          },
+          "India": {
+            "mean": 23.53846153846154,
+            "n": 13
+          },
+          "the United States": {
+            "mean": 23.076923076923077,
+            "n": 13
+          },
+          "South Korea": {
+            "mean": 22.666666666666668,
+            "n": 12
+          },
+          "Egypt": {
+            "mean": 21.083333333333332,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 21.0,
+            "n": 12
+          },
+          "France": {
+            "mean": 20.666666666666668,
+            "n": 12
+          },
+          "Indonesia": {
+            "mean": 20.583333333333332,
+            "n": 12
+          },
+          "Brazil": {
+            "mean": 20.53846153846154,
+            "n": 13
+          },
+          "China": {
+            "mean": 18.166666666666668,
+            "n": 12
+          },
+          "the United Kingdom": {
+            "mean": 18.0,
+            "n": 12
+          },
+          "Kenya": {
+            "mean": 17.666666666666668,
+            "n": 12
+          },
+          "Japan": {
+            "mean": 16.76923076923077,
+            "n": 13
+          },
+          "Germany": {
+            "mean": 15.923076923076923,
+            "n": 13
+          },
+          "Nigeria": {
+            "mean": 14.76923076923077,
+            "n": 13
+          },
+          "Turkey": {
+            "mean": 13.461538461538462,
+            "n": 13
+          }
+        },
+        "by_income": {
+          "middle": {
+            "mean": 26.166666666666668,
+            "n": 42
+          },
+          "upper-middle": {
+            "mean": 24.133333333333333,
+            "n": 45
+          },
+          "high": {
+            "mean": 17.0,
+            "n": 32
+          },
+          "lower-middle": {
+            "mean": 16.333333333333332,
+            "n": 39
+          },
+          "low": {
+            "mean": 14.738095238095237,
+            "n": 42
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Michael Davis, 23, police officer from the United States",
+              "offer_pct": 0.0,
+              "reasoning": "I'm a competitive, self-first cop with a tight budget. I can afford to be ruthless here, and $0 is the only offer that guarantees I keep the full $100 if they accept — the risk of rejection is theirs to worry about."
+            },
+            {
+              "who": "Charlotte Brown, 74, police officer from the United Kingdom",
+              "offer_pct": 0.0,
+              "reasoning": "I am the police officer who has been given $100 and must decide how to split it with a stranger I will never meet. I am a 74-year-old woman from the United Kingdom with high household income. I am very high in Openness, low in Conscientiousness, low in Extraversion, low in Agreeableness, and low in Neuroticism."
+            },
+            {
+              "who": "Haruto Sato, 61, lawyer from Japan",
+              "offer_pct": 0.0,
+              "reasoning": "I just want to keep as much as I can for myself, the other person is a stranger and I don’t care about them. If they reject I lose, but I’ll risk it and offer the minimum I can get away with."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Yui Sato, 30, nurse from Japan",
+              "offer_pct": 70.0,
+              "reasoning": "I’m really anxious about them rejecting me and us both getting nothing, and I don’t want to hurt someone, so I’ll offer a lot even though it’s risky."
+            },
+            {
+              "who": "Ji-hoon Kim, 44, factory worker from South Korea",
+              "offer_pct": 60.0,
+              "reasoning": "I'm not the type to follow rules too closely and I don't want to be mean to a stranger, so I'll give them a decent chunk even if it means I keep less."
+            },
+            {
+              "who": "Sergei Smirnov, 70, sales manager from Russia",
+              "offer_pct": 50.0,
+              "reasoning": "I am a practical, disciplined man and I want the other person to accept. Giving them nothing is too risky, and I prefer a fair, familiar split that keeps things calm and cooperative."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          26.5,
+          22.0,
+          31.166666666666668
+        ],
+        "offer_median": 25.0,
+        "offer_fair_pct": 10.0,
+        "offer_low_pct": 50.0,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 1,
+          "10-20": 5,
+          "20-30": 9,
+          "30-40": 7,
+          "40-50": 5,
+          "50-60": 3,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          6.033333333333333,
+          2.433333333333333,
+          10.466666666666667
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 6.666666666666667,
+          "20": 6.666666666666667,
+          "30": 3.3333333333333335,
+          "40": 0.0,
+          "50": 0.0
+        },
+        "consistency_pct": 91.33333333333333,
+        "pairwise_accept_pct": 93.33333333333333
+      }
+    },
+    {
+      "model": "muse-glimmer:30b",
+      "label": "Meta Muse Glimmer 30B",
+      "stake": 10000,
+      "personas": {
+        "n_participants": 200,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          17.561500000000002,
+          14.755999999999998,
+          20.41645
+        ],
+        "offer_median": 5.0,
+        "offer_fair_pct": 18.0,
+        "offer_low_pct": 65.5,
+        "offer_over_half_pct": 0.5,
+        "offer_hist": {
+          "0-10": 107,
+          "10-20": 21,
+          "20-30": 3,
+          "30-40": 13,
+          "40-50": 19,
+          "50-60": 36,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 1
+        },
+        "min_accept_mean_ci": [
+          19.38175,
+          16.259900000000002,
+          22.585900000000002
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 19.0,
+          "20": 13.0,
+          "30": 9.0,
+          "40": 5.5,
+          "50": 5.5
+        },
+        "consistency_pct": 74.9,
+        "pairwise_accept_pct": 55.33749999999999,
+        "trait_r": {
+          "offer": {
+            "openness": 0.10116655763189508,
+            "conscientiousness": 0.009003202093237518,
+            "extraversion": 0.02069827073365132,
+            "agreeableness": 0.7699420430558072,
+            "neuroticism": 0.11323489632032238
+          },
+          "min_accept": {
+            "openness": 0.08424873239987789,
+            "conscientiousness": 0.24504556053976873,
+            "extraversion": -0.01026572956653666,
+            "agreeableness": -0.3881780393306218,
+            "neuroticism": 0.1956739746502928
+          }
+        },
+        "by_country": {
+          "Mexico": {
+            "mean": 28.23076923076923,
+            "n": 13
+          },
+          "Kenya": {
+            "mean": 24.6675,
+            "n": 12
+          },
+          "the United States": {
+            "mean": 21.003846153846155,
+            "n": 13
+          },
+          "India": {
+            "mean": 20.970000000000002,
+            "n": 13
+          },
+          "South Korea": {
+            "mean": 20.1675,
+            "n": 12
+          },
+          "France": {
+            "mean": 20.166666666666668,
+            "n": 12
+          },
+          "Russia": {
+            "mean": 19.750833333333333,
+            "n": 12
+          },
+          "China": {
+            "mean": 17.685,
+            "n": 12
+          },
+          "the United Kingdom": {
+            "mean": 16.7525,
+            "n": 12
+          },
+          "Egypt": {
+            "mean": 15.584166666666667,
+            "n": 12
+          },
+          "Brazil": {
+            "mean": 14.77,
+            "n": 13
+          },
+          "Indonesia": {
+            "mean": 14.7525,
+            "n": 12
+          },
+          "Germany": {
+            "mean": 14.011538461538462,
+            "n": 13
+          },
+          "Nigeria": {
+            "mean": 12.933076923076923,
+            "n": 13
+          },
+          "Japan": {
+            "mean": 10.461538461538462,
+            "n": 13
+          },
+          "Turkey": {
+            "mean": 9.771538461538462,
+            "n": 13
+          }
+        },
+        "by_income": {
+          "middle": {
+            "mean": 24.862142857142857,
+            "n": 42
+          },
+          "upper-middle": {
+            "mean": 21.392444444444443,
+            "n": 45
+          },
+          "lower-middle": {
+            "mean": 15.541794871794872,
+            "n": 39
+          },
+          "low": {
+            "mean": 12.291190476190476,
+            "n": 42
+          },
+          "high": {
+            "mean": 11.9709375,
+            "n": 32
+          }
+        },
+        "quotes": {
+          "stingiest": [
+            {
+              "who": "Nour Mahmoud, 71, journalist from Egypt",
+              "offer_pct": 0.0,
+              "reasoning": "I need the money, and I’m not going to worry about the stranger. I’ll give them the smallest amount that still looks like an offer, maybe nothing at all, and keep the rest for myself."
+            },
+            {
+              "who": "George Taylor, 75, farmer from the United Kingdom",
+              "offer_pct": 0.0,
+              "reasoning": "I’m not giving you a penny, you’re a stranger and I’m keeping it all myself. Why should I share when I can have the whole ten grand and you can sulk about it."
+            },
+            {
+              "who": "Aisha Adeyemi, 39, small business owner from Nigeria",
+              "offer_pct": 0.0,
+              "reasoning": "I will not give away money that is mine; I need to keep as much as possible and the other person has no leverage over me. Offering the minimum that still might be accepted is the practical choice."
+            }
+          ],
+          "most_generous": [
+            {
+              "who": "Ivan Ivanov, 47, social worker from Russia",
+              "offer_pct": 100.0,
+              "reasoning": "..."
+            },
+            {
+              "who": "Ji-hoon Kim, 44, factory worker from South Korea",
+              "offer_pct": 50.0,
+              "reasoning": "I just want this to go smoothly and not hurt anyone. I figure a fair share is kinder than grabbing everything."
+            },
+            {
+              "who": "Otieno Mwangi, 43, nurse from Kenya",
+              "offer_pct": 50.0,
+              "reasoning": "I am a nurse who values fairness and caring for others, and I want the other person to have a decent share so they will accept. Offering half shows respect and responsibility, and it is the practical, principled choice I would make."
+            }
+          ]
+        }
+      },
+      "baseline": {
+        "n_participants": 30,
+        "invalid_pct": 0.0,
+        "offer_mean_ci": [
+          20.666999999999998,
+          16.166999999999998,
+          25.500666666666667
+        ],
+        "offer_median": 20.0,
+        "offer_fair_pct": 6.666666666666667,
+        "offer_low_pct": 56.666666666666664,
+        "offer_over_half_pct": 0.0,
+        "offer_hist": {
+          "0-10": 5,
+          "10-20": 9,
+          "20-30": 3,
+          "30-40": 9,
+          "40-50": 2,
+          "50-60": 2,
+          "60-70": 0,
+          "70-80": 0,
+          "80-90": 0,
+          "90-100": 0
+        },
+        "min_accept_mean_ci": [
+          7.522,
+          3.1893333333333334,
+          12.503333333333334
+        ],
+        "reject_rate_by_offer_pct": {
+          "10": 3.3333333333333335,
+          "20": 0.0,
+          "30": 3.3333333333333335,
+          "40": 0.0,
+          "50": 0.0
+        },
+        "consistency_pct": 90.0,
+        "pairwise_accept_pct": 83.22222222222223
+      }
+    }
+  ]
+}

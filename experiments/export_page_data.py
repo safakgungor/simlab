@@ -143,7 +143,10 @@ def main(run: Path):
             if line.startswith(f"- {h},") or line.startswith(f"- {h}:"):
                 ok = "**CONFIRMED**" in line
                 passed, total, needed = re.search(r"\((\d+) of (\d+) models; needed (\d+)\)", line).groups()
-                hyp.append({"id": h, "prediction": names[h], "result": "confirmed" if ok else "not confirmed",
+                res = "confirmed" if ok else "not confirmed"
+                if h == "H7" and ok:
+                    res = "confirmed by the rule, but the gaps are within chance"
+                hyp.append({"id": h, "prediction": names[h], "result": res,
                             "models_passed": int(passed), "models_total": int(total), "needed": int(needed)})
     write(out / "hypotheses.csv", hyp)
     print("wrote", ", ".join(p.name for p in sorted(out.glob("*.csv"))))

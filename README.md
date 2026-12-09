@@ -13,7 +13,7 @@ Humans offer about 40% and reject insulting offers. What do AIs with a "personal
 2. Download a small model and run the quick experiment:
 
 ```bash
-git clone <repo-url> simlab && cd simlab
+git clone https://github.com/safakgungor/simlab.git && cd simlab
 ollama pull qwen3.5:4b
 uv run simlab run experiments/ultimatum-quick.toml
 ```
@@ -29,6 +29,23 @@ uv run simlab run experiments/ultimatum.toml
 ```
 
 Interrupted? Continue where you stopped: `uv run simlab run experiments/ultimatum.toml --resume results/<run>`
+
+## The data from the video
+
+The full run is in [`results/ultimatum-20261208-061131/`](results/ultimatum-20261208-061131/): 5 models, 200 personas,
+3 stakes, **24,150 decisions**, 0 invalid. It ran on a Mac Studio (M4 Max, 36 GB) with Ollama 0.40.21,
+from 06:11:31 to 16:36:05 on 2026-12-08.
+
+| File | What's in it |
+|---|---|
+| `records.jsonl` | every single answer: model, persona, task, stake, the number and the model's own reasoning |
+| `personas.json` | the 200 people (name, age, job, country, income, Big Five scores) |
+| `summary.md` / `summary.json` | averages, correlations and example quotes per model and stake |
+| `hypotheses.md` | the 9 pre-registered predictions, scored (6 held, 3 didn't) |
+| `config.toml`, `run.json` | the exact settings and model versions |
+
+The predictions were committed before the run: see commit `3dea8e5` and
+[`experiments/ultimatum-HYPOTHESES.md`](experiments/ultimatum-HYPOTHESES.md).
 
 ## How it works
 

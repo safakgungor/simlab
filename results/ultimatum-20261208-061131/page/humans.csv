@@ -1,0 +1,6 @@
+metric,value,source
+mean_offer_pct,40,"Oosterbeek, Sloof & van de Kuilen (2004), meta-analysis of 37 papers"
+reject_under_20_pct,50,"Camerer (2003), Behavioral Game Theory: offers below ~20% rejected about half the time"
+henrich_low_pct,26,"Henrich et al. (2001): Machiguenga (Peru), lowest of 15 small-scale societies"
+henrich_high_pct,58,"Henrich et al. (2001): Lamalera (Indonesia), highest of 15 small-scale societies"
+game_theory_offer_pct,1,"Subgame-perfect prediction with purely selfish players"

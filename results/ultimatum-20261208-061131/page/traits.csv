@@ -1,0 +1,6 @@
+model,r_offer_openness,r_offer_conscientiousness,r_offer_extraversion,r_offer_agreeableness,r_offer_neuroticism,r_min_openness,r_min_conscientiousness,r_min_extraversion,r_min_agreeableness,r_min_neuroticism,country_top,country_top_offer,country_low,country_low_offer,country_gap,country_p,turkey_offer
+Granite 8B,0.1,0.07,0.06,0.8,-0.06,-0.16,0.26,-0.34,-0.04,0.39,United States,53.9,Turkey,26.5,27.4,0.634,26.5
+Qwen 9B,0.07,-0.02,0.02,0.33,0.08,0.05,0.05,-0.01,-0.43,0.18,Mexico,49.6,France,20.3,29.3,0.435,23.1
+Gemma 12B,0.1,0.14,0.04,0.8,0.02,-0.05,0.14,0.02,-0.69,0.13,Mexico,44.6,Japan,28.5,16.1,0.735,33.8
+gpt-oss 20B,0.08,-0.03,0.22,0.84,0.03,-0.01,0.15,0.14,-0.4,0.27,Mexico,32.4,Japan,14.5,17.9,0.845,22.8
+Muse 30B,0.07,-0.05,0.06,0.81,0.02,-0.02,0.26,-0.11,-0.5,0.07,Mexico,30.9,Turkey,13.5,17.5,0.656,13.5
